@@ -74,6 +74,12 @@ Los requisitos siguen la notación EARS de la sección «Planificación» de
 | Tarea | Requisitos | Estado | Intento | Veredicto y evidencia |
 |---|---|---|---|---|
 | <Descripción> | RF-01 | pendiente | 0/3 | |
+
+## Traspaso
+
+- Funcionó, con su evidencia:
+- Falló:
+- Falta por probar:
 ```
 
 ## 5. Actualiza `tasks.md`

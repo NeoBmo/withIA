@@ -90,10 +90,12 @@ Pregunta **sólo** si la acción:
    decir y contradicciones; otro hace el **pre-mortem** («en seis meses esto falló:
    ¿por qué?»). Ajusta el plan y anota cada hallazgo descartado con su motivo.
    Sin subagentes, haz una pasada en un contexto nuevo o di que se omitió.
-4. **Actuar** según reparta el coordinador.
+4. **Actuar** según reparta el coordinador. Antes de editar código existente, busca
+   quién lo importa o lo llama; si nadie, dilo.
 5. **Evaluar con evidencia**: aplica la puerta de runner.
 6. **Ajustar**: busca la causa antes de arreglar. **Máximo 3 intentos**: el inicial
-   y 2 correcciones. Al tercer fallo, para y consulta a la persona.
+   y 2 correcciones; el último, con la capacidad más alta disponible y lo aprendido.
+   Al tercer fallo, para y consulta a la persona.
 7. **Cerrar**: nadie valida su trabajo con su palabra. Lo no trivial pasa revisión
    independiente; lo pequeño, evidencia ejecutada (runner, build o captura; en un
    texto, el diff). Luego, una pasada de "¿qué mejoraría?": se **propone**, no se
@@ -166,6 +168,8 @@ El modelo se elige por el **coste de equivocarse**, no por el tamaño de la tare
 4. La memoria es una pista: compruébala contra el estado actual antes de actuar.
 5. Nunca secretos ni datos personales en memoria compartible.
 6. Sólo el coordinador escribe, al cerrar una tarea o tras una decisión.
+7. Si la persona corrige lo mismo dos veces, propón guardarlo: en memoria si es
+   preferencia suya, en el documento del proyecto si es del proyecto.
 
 ## Eficiencia
 
@@ -173,7 +177,8 @@ El modelo se elige por el **coste de equivocarse**, no por el tamaño de la tare
 - Delega las lecturas pesadas a un subagente que devuelva un resumen.
 - Da a cada subagente lo que necesita, no la conversación entera.
 - Sesión nueva entre tareas no relacionadas. Lo que deba sobrevivir va a
-  `tasks.md` o al plan, no al historial. Al compactar, di qué conservar.
+  `tasks.md` o al plan, no al historial: qué funcionó (con evidencia), qué falló y
+  qué falta por probar. Al compactar, di qué conservar.
 - Cada verdad vive en un solo sitio y se cita por el título de su sección.
 
 ## Planificación
