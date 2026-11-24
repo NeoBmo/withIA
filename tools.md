@@ -9,7 +9,7 @@ funciona con el agente, Git y los tests del proyecto. Lo demás es opcional y
 nunca se instala por defecto. El inventario completo, con usos y valor de cada
 pieza, está en [skills.md](skills.md).
 
-Última revisión de la página: 2026-11-22. Los veredictos caducan a los 90 días,
+Última revisión de la página: 2026-11-24. Los veredictos caducan a los 90 días,
 porque las herramientas cambian rápido y un veredicto viejo puede ser falso. Cada
 fila lleva su fecha en la columna `Caduca`; una fila sin fecha no tiene veredicto
 vigente.
@@ -164,6 +164,8 @@ Hay que leerlo con cuidado:
 |---|---|---|
 | [Ponytail](https://github.com/dietrichgebert/ponytail) | La idea, escrita en nuestras reglas. El plugin inyecta reglas en cada turno y gasta tokens | 2027-01-20 |
 | [Agent Reach](https://github.com/Panniantong/agent-reach) (v1.6.1, commit `a8ab1e9`) | Usar primero las herramientas propias, distinguir un fragmento del texto completo y parar ante un captcha o un límite en vez de reintentar. No se instala: navega con [CloakBrowser](https://github.com/CloakHQ/CloakBrowser), que se presenta como un Chromium que pasa todas las pruebas de detección de bots y cuyo binario tiene licencia propia, con todos los derechos reservados; y copia, en lectura, las cookies del sitio pedido desde tu navegador a uno propio. Lo que cubre ya lo hacen la búsqueda y la lectura web del agente, el navegador integrado y `gh` | 2027-02-20 |
+| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) (commit `34f5195`), de HKUDS, Apache-2.0 | Dar al agente el CLI nativo de cada programa con salida estructurada (`soffice --headless`, `gimp -b`, `ffmpeg`), que ya se llama con la shell. No se instala: `cli-hub` envía telemetría a PostHog por defecto (se apaga con `CLI_HUB_NO_ANALYTICS=1`) y descarga de un registro remoto, sin versión fija, comandos de instalación que ejecuta con `shell=True` cuando llevan pipes o `&&`, alguno con `curl … \| bash`. Su meta-skill manda a leer un catálogo alojado fuera del repo, y el plugin trae rutas fijas de Linux | 2027-02-22 |
+| [ECC](https://github.com/affaan-m/ECC) (commit `4adeee6`), de affaan-m, MIT | Seis ideas, escritas en [core/AGENTS.md](core/AGENTS.md), en el adaptador de Claude Code y en `vet`: nombrar quién llama a un archivo antes de editarlo, el último intento con la capacidad más alta, un traspaso con qué funcionó, qué falló y qué falta, proponer memoria tras una corrección repetida, preguntar antes de editar la configuración de linters y buscar texto oculto al admitir herramientas. No se instala: 72 agentes, 328 skills y 28 hooks que ejecutan código en cada llamada, y uno de ellos guarda en disco la entrada y la salida de cada herramienta | 2027-02-22 |
 | [founder-skill](https://github.com/Jakeschincariol/founder-skill) (commit `fd9385b`) | Que una lente resume un marco publicado y nunca habla como la persona real, escrito en [council](skills/council/SKILL.md). Sus scripts son Python de la librería estándar, sin red. No se instala: un solo commit sin historial, llama a `python3`, que en Windows suele no existir, y su panel lanza 100 subagentes que simulan compradores, lo que parece evidencia de demanda y no lo es. Sus cálculos de unit economics y precios Van Westendorp quedan a mano para cuando un proyecto fije precios | 2027-02-20 |
 
 ## Pendientes de evaluar
