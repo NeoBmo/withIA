@@ -276,7 +276,10 @@ No hemos comprobado estos pasos en un repo privado ni qué planes los ofrecen ah
   `git reset --hard`, `git clean`, `git branch -D`, `git` con `--output` (convierte
   una consulta en escritura), `rm -rf` con ruta absoluta o `~`; y la ejecución
   arbitraria de JS en Playwright.
-- **`ask`**: `git push`, `gh pr create`, `gh pr merge` y `npm publish`. Añade los
+- **`ask`**: `git push`, `gh pr create`, `gh pr merge` y `npm publish`; y editar la
+  configuración de ESLint, Prettier, Biome o `tsconfig`, porque un agente tiende a
+  relajar la regla en vez de arreglar el código. Sólo frena las herramientas de
+  edición: un comando de shell que reescriba el archivo no pasa por ahí. Añade los
   comandos de despliegue y migración de tu stack, también por nombre de script
   (`Bash(npm run deploy*)`): la sección "Autonomía" los exige y aquí no van,
   porque cambian con cada proyecto.
