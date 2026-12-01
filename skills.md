@@ -63,11 +63,13 @@ la menos probada por otras personas.
 | [council](skills/council/SKILL.md) | Consejo de cinco lentes, revisión cruzada anónima y veredicto para una decisión cara o difícil de revertir | 0 | 231 | Sin datos | Vigilar |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Revisa lo legal de una web o app con normas verificadas de Colombia, la UE y EE. UU., y licencias; nunca concluye «cumple» | 0 | 279 | Sin datos | Vigilar |
 | [modern-web](skills/modern-web/SKILL.md) | Busca en local, en las guías de Google Chrome, si la plataforma web ya resuelve lo que vas a construir | 0 | 286 | Sin datos | Vigilar |
+| [mi-voz](skills/mi-voz/SKILL.md) | Escribe, reescribe y corrige prosa personal (blog y proyectos) con una voz propia | 0 | ≈500 | Sin datos | Vigilar |
 
 `web-quality-gate` entró el 2026-11-06, `hardening-server-writes` el 2026-11-07,
 `readme-craft` el 2026-11-15, `astro-pages-seo` el 2026-11-17,
 `slow-network-check` el 2026-11-18, y `council`, `legal-compliance` y `modern-web`
-el 2026-11-22: su 0 no dice nada todavía. `legal-compliance` lleva sus normas en
+el 2026-11-22: su 0 no dice nada todavía. `mi-voz` entró el 2026-12-01; su 0
+tampoco dice nada. `legal-compliance` lleva sus normas en
 `sources.md`, con fecha de verificación, y `web-quality-gate` la carga para el
 detalle legal. `modern-web` necesita las guías de terceros que instala su
 propio `SKILL.md`.
@@ -76,8 +78,8 @@ propio `SKILL.md`.
 la segunda tiene una prueba propia en
 [Prueba de hardening-server-writes](#prueba-de-hardening-server-writes).
 
-`readme-craft`, `astro-pages-seo` y `slow-network-check` entraron después de la
-medición: sus bytes salen de su frontmatter, y no están en los totales de esta
+`readme-craft`, `astro-pages-seo`, `slow-network-check` y `mi-voz` entraron después
+de la medición: sus bytes salen de su frontmatter, y no están en los totales de esta
 página. `slow-network-check` es la única skill con un script propio.
 `astro-pages-seo` es una receta para un solo stack: los criterios de SEO siguen en
 `web-quality-gate`.
