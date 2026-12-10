@@ -40,6 +40,15 @@ aprendida del entorno, y decide. Un modelo predice qué texto sigue según el
 [contexto](glossary.md#contexto): por eso resuelve problemas complejos y por eso
 nada se da por bueno sin comprobarlo.
 
+## Los cuatro pilares
+
+1. **La persona decide.** El agente ejecuta y comprueba; un `APROBADO` no es permiso.
+2. **La evidencia decide.** Nada se da por bueno sin runner, revisión o captura.
+3. **Una sola verdad.** Cada hecho en un sitio; se cita, no se copia.
+4. **Los límites se bloquean, no se piden.** Permisos y hooks antes que buenas intenciones.
+
+El detalle está en [core/AGENTS.md](core/AGENTS.md#pilares).
+
 ## Quién hace qué
 
 | Quién | Qué es | Qué hace | Dónde |
@@ -54,10 +63,10 @@ nada se da por bueno sin comprobarlo.
 ## El bucle
 
 ```text
-entender → planificar (si aporta) → atacar el plan (si hay spec o riesgo alto)
-  → actuar → evaluar con evidencia → cerrar
-      ↑                │
-      └──── ajustar ───┘  máximo 3 intentos
+entender → planificar (si aporta) → actuar → evaluar → cerrar
+               │                       ↑         │
+               └ atacar el plan        └ ajustar ┘
+                 (spec o riesgo alto)   máx. 3
 ```
 
 El fallo típico de un agente es declarar terminado algo que no comprobó. Por eso el

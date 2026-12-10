@@ -31,7 +31,7 @@ contrato es el brief.
 - Toca sólo los archivos del brief. No cambies código ni comentarios de lógica.
 - Escribe en el idioma del documento que editas; en uno nuevo, en el que diga el
   brief.
-- Cumple «Nada privado en público», de la sección «Principios» de `AGENTS.md`.
+- Cumple «Nada privado en público», de la sección «Pilares» de `AGENTS.md`.
   Si el código contiene algo que no debe publicarse, no lo copies y avisa.
 
 ## Salida

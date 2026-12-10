@@ -57,8 +57,7 @@ El presidente es el coordinador. Con las cinco respuestas y la revisión, entreg
 
 1. **Veredicto**: qué opción recomienda y por qué.
 2. **UN paso claro**: el siguiente, no una lista.
-3. **Estimación**: un rango con sus razones, como pide «Cómo leer los pedidos» de
-   `AGENTS.md`.
+3. **Estimación**: un rango con sus razones, como pide «Entender» de `AGENTS.md`.
 4. **Qué cambiaría el veredicto**: el dato o hecho que lo invertiría.
 
 Es una recomendación: decide la persona. Si hay riesgo alto, no sustituye a la

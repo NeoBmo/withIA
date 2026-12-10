@@ -13,6 +13,13 @@ Una guía, tres caminos. Si una palabra no te suena, está en el
 Antes de copiar, ten presente que esto es lo nuestro, no una receta probada por
 otros. Ver [Qué está probado](adapters/README.md#qué-está-probado).
 
+## Los cuatro pilares
+
+Todo lo demás se deduce de cuatro ideas: la persona decide, la evidencia decide,
+una sola verdad y los límites se bloquean en la configuración. Las tres primeras
+valen también en un chat; la cuarta necesita un agente instalado. El detalle está
+en [core/AGENTS.md](core/AGENTS.md#pilares).
+
 ## A. Empieza hoy, sin instalar nada
 
 Un chat no puede leer tu proyecto ni ejecutar tu código, y nuestras barreras no
@@ -89,7 +96,7 @@ Si prefieres hacerlo a mano, sigue [Instalar](adapters/README.md#instalar) y
 real: "el botón Enviar no responde en móvil, arréglalo". Al terminar debe enseñarte
 qué ejecutó o miró para comprobarlo, no sólo decir que está hecho. Si el cambio no es
 pequeño, además debe reformular tu pedido antes de actuar; en uno pequeño puede ir
-directo: ver [Cómo leer los pedidos](core/AGENTS.md#cómo-leer-los-pedidos). Si dice
+directo: ver [Entender](core/AGENTS.md#entender). Si dice
 "listo" sin evidencia, repasa [Comprobar](adapters/README.md#comprobar). Esta señal
 sale del texto del método: no la hemos probado como comprobación de una instalación.
 

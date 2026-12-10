@@ -15,7 +15,7 @@ riesgo aparte: una migración de datos es de riesgo máximo aunque haya runner.
 
 ## 2. Decide dónde escribir
 
-Sigue la sección «Planificación» de `AGENTS.md`. Si el proyecto tiene su sistema,
+Sigue la sección «Planificar» de `AGENTS.md`. Si el proyecto tiene su sistema,
 escribe ahí y en su formato; lo que sigue sólo aplica a `specs/NNN-nombre/`.
 
 ## 3. Genera según el perfil
@@ -29,7 +29,7 @@ escribe ahí y en su formato; lo que sigue sólo aplica a `specs/NNN-nombre/`.
 
 ## 4. Plantillas
 
-Los requisitos siguen la notación EARS de la sección «Planificación» de
+Los requisitos siguen la notación EARS de la sección «Planificar» de
 `AGENTS.md`, y cada uno debe poder comprobarse. Ejemplo:
 `RF-02: SI el archivo supera 5 MB, ENTONCES EL SISTEMA rechazará la subida e indicará el límite.`
 
