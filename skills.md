@@ -63,6 +63,9 @@ la menos probada por otras personas.
 | [council](skills/council/SKILL.md) | Consejo de cinco lentes, revisión cruzada anónima y veredicto para una decisión cara o difícil de revertir | 0 | 231 | Sin datos | Vigilar |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Revisa lo legal de una web o app con normas verificadas de Colombia, la UE y EE. UU., y licencias; nunca concluye «cumple» | 0 | 279 | Sin datos | Vigilar |
 | [modern-web](skills/modern-web/SKILL.md) | Busca en local, en las guías de Google Chrome, si la plataforma web ya resuelve lo que vas a construir | 0 | 286 | Sin datos | Vigilar |
+| [context-ledger](skills/context-ledger/SKILL.md) | Mantiene el contexto vivo: estado, decisiones, hilos y siguiente tarea | 0 | ≈275 | Sin datos | Vigilar |
+| [delegate](skills/delegate/SKILL.md) | Escribe un brief autocontenido para delegar a un subagente | 0 | ≈278 | Sin datos | Vigilar |
+| [blind-review](skills/blind-review/SKILL.md) | Revisa con contexto limpio y devuelve aprobado o cambios necesarios | 0 | ≈265 | Sin datos | Vigilar |
 
 `web-quality-gate` entró el 2026-11-06, `hardening-server-writes` el 2026-11-07,
 `readme-craft` el 2026-11-15, `astro-pages-seo` el 2026-11-17,
@@ -81,6 +84,10 @@ medición: sus bytes salen de su frontmatter, y no están en los totales de esta
 página. `slow-network-check` es la única skill con un script propio.
 `astro-pages-seo` es una receta para un solo stack: los criterios de SEO siguen en
 `web-quality-gate`.
+
+`context-ledger`, `delegate` y `blind-review` entraron el 2026-12-12: su 0 no dice
+nada todavía. Nacen de la base de trabajo sobre contexto, delegación y revisión
+independiente; se prueban con un caso real antes de darlas por buenas.
 
 ### Agentes
 
