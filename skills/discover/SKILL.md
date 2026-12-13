@@ -27,7 +27,7 @@ importe con `@AGENTS.md` en lugar de duplicarlo.
   comandos exactos de test, lint, typecheck, build y dev.
 - **Stack**: lenguaje, framework, gestor de paquetes (por el lockfile), base de
   datos y despliegue.
-- **Planificación**: sigue la sección «Planificación» de `AGENTS.md`. Anota dónde
+- **Planificación**: sigue la sección «Planificar» de `AGENTS.md`. Anota dónde
   se planifica y no crees otra fuente.
 - **Memoria y tareas**: `MEMORY.md`, la memoria del agente para este repo, un
   `tasks.md` y la lista de tareas o misiones que use el proyecto. Anota dónde

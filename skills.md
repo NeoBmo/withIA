@@ -64,6 +64,9 @@ la menos probada por otras personas.
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Revisa lo legal de una web o app con normas verificadas de Colombia, la UE y EE. UU., y licencias; nunca concluye «cumple» | 0 | 279 | Sin datos | Vigilar |
 | [modern-web](skills/modern-web/SKILL.md) | Busca en local, en las guías de Google Chrome, si la plataforma web ya resuelve lo que vas a construir | 0 | 286 | Sin datos | Vigilar |
 | [mi-voz](skills/mi-voz/SKILL.md) | Escribe, reescribe y corrige prosa personal (blog y proyectos) con una voz propia | 0 | ≈500 | Sin datos | Vigilar |
+| [context-ledger](skills/context-ledger/SKILL.md) | Mantiene el contexto vivo: estado, decisiones, hilos y siguiente tarea | 0 | ≈275 | Sin datos | Vigilar |
+| [delegate](skills/delegate/SKILL.md) | Escribe un brief autocontenido para delegar a un subagente | 0 | ≈278 | Sin datos | Vigilar |
+| [blind-review](skills/blind-review/SKILL.md) | Revisa con contexto limpio y devuelve aprobado o cambios necesarios | 0 | ≈265 | Sin datos | Vigilar |
 
 `web-quality-gate` entró el 2026-11-06, `hardening-server-writes` el 2026-11-07,
 `readme-craft` el 2026-11-15, `astro-pages-seo` el 2026-11-17,
@@ -83,6 +86,10 @@ de la medición: sus bytes salen de su frontmatter, y no están en los totales d
 página. `slow-network-check` es la única skill con un script propio.
 `astro-pages-seo` es una receta para un solo stack: los criterios de SEO siguen en
 `web-quality-gate`.
+
+`context-ledger`, `delegate` y `blind-review` entraron el 2026-12-12: su 0 no dice
+nada todavía. Nacen de la base de trabajo sobre contexto, delegación y revisión
+independiente; se prueban con un caso real antes de darlas por buenas.
 
 ### Agentes
 
@@ -105,6 +112,22 @@ La plantilla no se ha usado en ningún proyecto. Una skill llamada `verify` se e
 antes de cada commit, según la
 [documentación](https://code.claude.com/docs/en/skills), y por eso no va en el
 nivel personal.
+
+## Adaptado de terceros
+
+Copiado con su licencia y adaptado a nuestro proceso. No es nuestro, y no se
+actualiza solo: si el original cambia, se revisa el diff antes de traerlo.
+
+| Skill | Qué hace | Origen | Usos | Bytes | Valor | Acción |
+|---|---|---|---|---|---|---|
+| [ub-mode](skills/ub-mode/SKILL.md) | Disciplina de código: primero que funcione, luego que esté bien y después la práctica; TDD, causa raíz, tests de comportamiento, CRAP, duplicación, mutantes y commits pequeños | [unclebob/ub-mode](https://github.com/unclebob/ub-mode), Robert C. Martin, MIT; copia con cambios, ver [aviso](skills/ub-mode/NOTICE.md) | 0 | 279 | Sin datos | Vigilar |
+
+`ub-mode` entró el 2026-12-13. Conserva el `SKILL.md` original con tres cambios: la
+descripción añade disparadores en español, los gates se usan sólo si están
+instalados y el push exige autorización. Los gates (`crapper`, `dryer`, `mutator`)
+no están instalados ni evaluados: ver
+[tools.md](tools.md#pendientes-de-evaluar). Su 0 no dice nada hasta que pase por un
+cambio de código real.
 
 ## De terceros, instalado
 

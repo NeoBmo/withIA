@@ -10,6 +10,7 @@ Windows 11. En macOS y Linux no se ha probado.
 | `plugins/guard.js` | Bloquea el commit en `main` o `master` con remoto y oculta las skills de `~/.claude/skills/synced` | `~/.config/opencode/plugins/` |
 | `permissions.jsonc` | Pide confirmación en push, PR, merge, publicación y despliegue | Al final de `permissions` en `opencode.jsonc` |
 | `scripts/check-free-models.mjs` | Comprueba coste 0, estado `active` y variante de cada modelo de tu configuración | `~/.config/opencode/scripts/` |
+| `agents/goldfish.md` | Pez dorado: ataca un plan sin contexto. Sólo lee y busca; deniega editar, la shell, la red y los secretos. Claude Code lo lanza con `opencode run` | `~/.config/opencode/agents/` |
 
 ## Qué cubre y qué no
 
@@ -43,6 +44,15 @@ cp -n adapters/opencode/plugins/guard.js ~/.config/opencode/plugins/
 ```bash
 cp -n adapters/opencode/scripts/check-free-models.mjs ~/.config/opencode/scripts/
 ```
+
+```bash
+mkdir -p ~/.config/opencode/agents && cp -n adapters/opencode/agents/goldfish.md ~/.config/opencode/agents/
+```
+
+Comprobación: `opencode debug agents` lista `goldfish`. Lánzalo desde la carpeta de
+un proyecto: fuera de ella, una lectura denegada deja `opencode run` colgado en vez
+de fallar. Con `--standalone` lee la configuración actual aunque el servicio en
+segundo plano no la haya recargado.
 
 Pega las reglas de `permissions.jsonc` al final de `permissions`, en
 `~/.config/opencode/opencode.jsonc`. El nombre `opencode.json` también vale. Si no

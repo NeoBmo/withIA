@@ -61,7 +61,19 @@
       "Bash(git push *)",
       "Bash(gh pr create *)",
       "Bash(gh pr merge *)",
-      "Bash(npm publish *)"
+      "Bash(npm publish *)",
+      "Edit(**/eslint.config.*)",
+      "Edit(**/.eslintrc*)",
+      "Edit(**/.prettierrc*)",
+      "Edit(**/prettier.config.*)",
+      "Edit(**/biome.json*)",
+      "Edit(**/tsconfig*.json)",
+      "Write(**/eslint.config.*)",
+      "Write(**/.eslintrc*)",
+      "Write(**/.prettierrc*)",
+      "Write(**/prettier.config.*)",
+      "Write(**/biome.json*)",
+      "Write(**/tsconfig*.json)"
     ],
     "defaultMode": "auto"
   },

@@ -9,7 +9,7 @@ funciona con el agente, Git y los tests del proyecto. Lo demás es opcional y
 nunca se instala por defecto. El inventario completo, con usos y valor de cada
 pieza, está en [skills.md](skills.md).
 
-Última revisión de la página: 2026-11-22. Los veredictos caducan a los 90 días,
+Última revisión de la página: 2026-12-13. Los veredictos caducan a los 90 días,
 porque las herramientas cambian rápido y un veredicto viejo puede ser falso. Cada
 fila lleva su fecha en la columna `Caduca`; una fila sin fecha no tiene veredicto
 vigente.
@@ -40,8 +40,9 @@ sólo pide repasar la puerta.
 ## Admitidas
 
 Lo propio (agentes en [agents/](agents/), skills en [skills/](skills/)) no se
-lista aquí: forma parte del repo. Esto es lo de terceros, nunca copiado: cada fila
-da autor y licencia, y enlace cuando hay un repo público que enlazar.
+lista aquí: forma parte del repo. Esto es lo de terceros; casi todo se enlaza, y lo
+que se copia lleva su licencia y su aviso. Cada fila da autor y licencia, y enlace
+cuando hay un repo público que enlazar.
 
 ### MCP
 
@@ -66,8 +67,16 @@ da autor y licencia, y enlace cuando hay un repo público que enlazar.
 | `emil-design-eng`, `animate`, `animation-performance`, `mobile-native`, `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills), de Emil Kowalski (MIT) | Pulido de UI y animación. Sólo 5 de 17 (a 2026-11-06) | No | 2027-01-20 |
 | `industrial-brutalist-ui` | [taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics), de Leonxlnx (MIT) | Un estilo visual con carácter, lejos del look "SaaS limpio" genérico. Sólo uno | No | 2027-01-20 |
 | `systematic-debugging` | [obra/superpowers](https://github.com/obra/superpowers), de Jesse Vincent (MIT) | Encontrar la causa antes de proponer un arreglo | No; [core/AGENTS.md](core/AGENTS.md) ya pide buscar la causa antes de arreglar | 2027-02-03 |
+| `ub-mode` | [unclebob/ub-mode](https://github.com/unclebob/ub-mode), de Robert C. Martin (MIT), commit `3da62bf` | Disciplina de código: TDD, causa raíz, tests de comportamiento, gates de CRAP, duplicación y mutación, y commits pequeños. Copiada y adaptada, con aviso | No; se solapa con `systematic-debugging` y con el bucle, pero aporta el cómo | 2027-03-13 |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill), de Cloudflare (MIT), commit `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` | Auditoría de seguridad defensiva, con cada hallazgo verificado por otro agente. Modo guía por defecto; la auditoría completa sólo si se pide, con perfil `quick` o acotada a un área. Copiada sin cambios, con su `LICENSE`, sin el instalador `npx skills`. En Windows sus validadores se niegan a leer archivos (falta `O_NOFOLLOW`): ahí sólo modo guía, o la auditoría completa en WSL | No | 2027-02-20 |
 | Guías de [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Google Chrome: guías en CC-BY 4.0, código en Apache-2.0. Commit `64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65` | Las 210 guías de plataforma web, leídas en local por nuestra skill [modern-web](skills/modern-web/SKILL.md). Sin su skill original: ejecuta `npx -y modern-web-guidance@latest` en cada consulta y se declara obligatoria para todo HTML y CSS | No | 2027-02-20 |
+
+`ub-mode` se copió el 2026-12-13 con su `LICENSE` y un
+[aviso](skills/ub-mode/NOTICE.md) que enumera los tres cambios. Los gates de calidad
+no se instalan: `crapper`, `dryer` y `mutator` crean un `.venv`, descargan
+dependencias y ejecutan tests; quedan en
+[Pendientes de evaluar](#pendientes-de-evaluar). `uml-viewer` necesita Clojure y Java
+21 y queda fuera del flujo.
 
 Instalación de `security-audit` en el commit fijado, en Git Bash:
 
@@ -164,6 +173,8 @@ Hay que leerlo con cuidado:
 |---|---|---|
 | [Ponytail](https://github.com/dietrichgebert/ponytail) | La idea, escrita en nuestras reglas. El plugin inyecta reglas en cada turno y gasta tokens | 2027-01-20 |
 | [Agent Reach](https://github.com/Panniantong/agent-reach) (v1.6.1, commit `a8ab1e9`) | Usar primero las herramientas propias, distinguir un fragmento del texto completo y parar ante un captcha o un límite en vez de reintentar. No se instala: navega con [CloakBrowser](https://github.com/CloakHQ/CloakBrowser), que se presenta como un Chromium que pasa todas las pruebas de detección de bots y cuyo binario tiene licencia propia, con todos los derechos reservados; y copia, en lectura, las cookies del sitio pedido desde tu navegador a uno propio. Lo que cubre ya lo hacen la búsqueda y la lectura web del agente, el navegador integrado y `gh` | 2027-02-20 |
+| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) (commit `34f5195`), de HKUDS, Apache-2.0 | Dar al agente el CLI nativo de cada programa con salida estructurada (`soffice --headless`, `gimp -b`, `ffmpeg`), que ya se llama con la shell. No se instala: `cli-hub` envía telemetría a PostHog por defecto (se apaga con `CLI_HUB_NO_ANALYTICS=1`) y descarga de un registro remoto, sin versión fija, comandos de instalación que ejecuta con `shell=True` cuando llevan pipes o `&&`, alguno con `curl … \| bash`. Su meta-skill manda a leer un catálogo alojado fuera del repo, y el plugin trae rutas fijas de Linux | 2027-02-22 |
+| [ECC](https://github.com/affaan-m/ECC) (commit `4adeee6`), de affaan-m, MIT | Seis ideas, escritas en [core/AGENTS.md](core/AGENTS.md), en el adaptador de Claude Code y en `vet`: nombrar quién llama a un archivo antes de editarlo, el último intento con la capacidad más alta, un traspaso con qué funcionó, qué falló y qué falta, proponer memoria tras una corrección repetida, preguntar antes de editar la configuración de linters y buscar texto oculto al admitir herramientas. No se instala: 72 agentes, 328 skills y 28 hooks que ejecutan código en cada llamada, y uno de ellos guarda en disco la entrada y la salida de cada herramienta | 2027-02-22 |
 | [founder-skill](https://github.com/Jakeschincariol/founder-skill) (commit `fd9385b`) | Que una lente resume un marco publicado y nunca habla como la persona real, escrito en [council](skills/council/SKILL.md). Sus scripts son Python de la librería estándar, sin red. No se instala: un solo commit sin historial, llama a `python3`, que en Windows suele no existir, y su panel lanza 100 subagentes que simulan compradores, lo que parece evidencia de demanda y no lo es. Sus cálculos de unit economics y precios Van Westendorp quedan a mano para cuando un proyecto fije precios | 2027-02-20 |
 
 ## Pendientes de evaluar
@@ -171,3 +182,4 @@ Hay que leerlo con cuidado:
 | Herramienta | Qué hace | Dudas antes de admitirla |
 |---|---|---|
 | [context-mode](https://github.com/mksglu/context-mode) | Guarda la salida de las herramientas en SQLite con búsqueda FTS5 para que no llene el contexto. Local, sin telemetría, compatible con Claude Code y OpenCode | Es Elastic License 2.0 (ELv2), de Mert Koseoglu: código disponible, no abierto. ¿Choca con Engram (memoria) y Headroom (lectura de archivos grandes)? Sus hooks interceptan las mismas llamadas |
+| [crapper](https://github.com/unclebob/crapper), [dryer](https://github.com/unclebob/dryer), [mutator](https://github.com/unclebob/mutator) | Gates de CRAP (<10), duplicación (≥0.8) y mutación; detectan complejidad, copia y tests que no matan mutantes. Crean `.venv` e instalan dependencias | Leer su código, probarlos en Windows con `py` y un proyecto real, y decidir si el mantenimiento compensa. No se instalan por defecto |
