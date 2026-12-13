@@ -131,7 +131,9 @@ Actúa según reparta el coordinador. Antes de editar código existente, busca q
 lo importa o lo llama; si nadie, dilo.
 
 Haz el cambio mínimo que cumple el criterio. Si hay suite, escribe o ajusta el test
-primero cuando aporte.
+primero cuando haya una prueba honesta posible; si no la hay, no escribas una mala
+prueba. Quita complejidad antes de añadir y entrega en unidades que puedas
+verificar. Para el resto del cómo, sigue la skill `ub-mode` cuando exista.
 
 Antes de actuar, pasa la **puerta de autonomía**.
 
@@ -147,12 +149,17 @@ Si hay UI, pasa la **verificación visual** de abajo.
 2 correcciones; el último, con la capacidad más alta disponible y lo aprendido. Al
 tercer fallo, para y consulta a la persona.
 
+Si dos arreglos que comparten una premisa fallan la misma puerta, escribe la
+premisa en una frase y quita la asignación antes de intentar otro arreglo. No
+empieces otro arreglo hasta haber hecho eso.
+
 ### Cerrar
 
 Cierra con la evidencia que exige el pilar 2 y con el token de tu rol (ver «Roles y
-modelos»). Actualiza la memoria sólo si hay algo que no se deduce del repo (ver
-«Memoria»). Luego, una pasada de «¿qué mejoraría?»: se **propone**, no se implementa
-sin pedirlo.
+modelos»). Lleva un registro de lo que hiciste y por qué; al cerrar, muestra el
+resumen que cambia la decisión, no cada comando. Actualiza la memoria sólo si hay
+algo que no se deduce del repo (ver «Memoria»). Luego, una pasada de «¿qué
+mejoraría?»: se **propone**, no se implementa sin pedirlo.
 
 ### Puertas
 
@@ -226,7 +233,8 @@ de un pilar o de una preferencia de `PROFILE.md`; si no, sobra.
 
 - Una rama por tarea (`feat/`, `fix/`, `docs/`, `chore/`). Sin commits directos
   a `main` en repos con remoto.
-- Commits atómicos con Conventional Commits y alcance: `feat(module): ...`.
+- Commits atómicos con Conventional Commits y alcance: `feat(module): ...`. El
+  cuerpo dice por qué, qué cambió y cómo se comprobó.
 - Un PR por tarea, con el diff legible por una persona.
 - `git fetch --prune` antes de evaluar el repo: un `main` viejo invalida conclusiones.
 - Rama nueva desde una remota: `git switch -c <nueva> --no-track origin/<base>`.

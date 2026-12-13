@@ -111,6 +111,22 @@ antes de cada commit, según la
 [documentación](https://code.claude.com/docs/en/skills), y por eso no va en el
 nivel personal.
 
+## Adaptado de terceros
+
+Copiado con su licencia y adaptado a nuestro proceso. No es nuestro, y no se
+actualiza solo: si el original cambia, se revisa el diff antes de traerlo.
+
+| Skill | Qué hace | Origen | Usos | Bytes | Valor | Acción |
+|---|---|---|---|---|---|---|
+| [ub-mode](skills/ub-mode/SKILL.md) | Disciplina de código: primero que funcione, luego que esté bien y después la práctica; TDD, causa raíz, tests de comportamiento, CRAP, duplicación, mutantes y commits pequeños | [unclebob/ub-mode](https://github.com/unclebob/ub-mode), Robert C. Martin, MIT; copia con cambios, ver [aviso](skills/ub-mode/NOTICE.md) | 0 | 279 | Sin datos | Vigilar |
+
+`ub-mode` entró el 2026-12-13. Conserva el `SKILL.md` original con tres cambios: la
+descripción añade disparadores en español, los gates se usan sólo si están
+instalados y el push exige autorización. Los gates (`crapper`, `dryer`, `mutator`)
+no están instalados ni evaluados: ver
+[tools.md](tools.md#pendientes-de-evaluar). Su 0 no dice nada hasta que pase por un
+cambio de código real.
+
 ## De terceros, instalado
 
 Trabajo de otras personas, que enlazamos y no copiamos. La licencia es la que declara

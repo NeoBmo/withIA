@@ -9,7 +9,7 @@ funciona con el agente, Git y los tests del proyecto. Lo demás es opcional y
 nunca se instala por defecto. El inventario completo, con usos y valor de cada
 pieza, está en [skills.md](skills.md).
 
-Última revisión de la página: 2026-11-24. Los veredictos caducan a los 90 días,
+Última revisión de la página: 2026-12-13. Los veredictos caducan a los 90 días,
 porque las herramientas cambian rápido y un veredicto viejo puede ser falso. Cada
 fila lleva su fecha en la columna `Caduca`; una fila sin fecha no tiene veredicto
 vigente.
@@ -40,8 +40,9 @@ sólo pide repasar la puerta.
 ## Admitidas
 
 Lo propio (agentes en [agents/](agents/), skills en [skills/](skills/)) no se
-lista aquí: forma parte del repo. Esto es lo de terceros, nunca copiado: cada fila
-da autor y licencia, y enlace cuando hay un repo público que enlazar.
+lista aquí: forma parte del repo. Esto es lo de terceros; casi todo se enlaza, y lo
+que se copia lleva su licencia y su aviso. Cada fila da autor y licencia, y enlace
+cuando hay un repo público que enlazar.
 
 ### MCP
 
@@ -66,8 +67,16 @@ da autor y licencia, y enlace cuando hay un repo público que enlazar.
 | `emil-design-eng`, `animate`, `animation-performance`, `mobile-native`, `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills), de Emil Kowalski (MIT) | Pulido de UI y animación. Sólo 5 de 17 (a 2026-11-06) | No | 2027-01-20 |
 | `industrial-brutalist-ui` | [taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics), de Leonxlnx (MIT) | Un estilo visual con carácter, lejos del look "SaaS limpio" genérico. Sólo uno | No | 2027-01-20 |
 | `systematic-debugging` | [obra/superpowers](https://github.com/obra/superpowers), de Jesse Vincent (MIT) | Encontrar la causa antes de proponer un arreglo | No; [core/AGENTS.md](core/AGENTS.md) ya pide buscar la causa antes de arreglar | 2027-02-03 |
+| `ub-mode` | [unclebob/ub-mode](https://github.com/unclebob/ub-mode), de Robert C. Martin (MIT), commit `3da62bf` | Disciplina de código: TDD, causa raíz, tests de comportamiento, gates de CRAP, duplicación y mutación, y commits pequeños. Copiada y adaptada, con aviso | No; se solapa con `systematic-debugging` y con el bucle, pero aporta el cómo | 2027-03-13 |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill), de Cloudflare (MIT), commit `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` | Auditoría de seguridad defensiva, con cada hallazgo verificado por otro agente. Modo guía por defecto; la auditoría completa sólo si se pide, con perfil `quick` o acotada a un área. Copiada sin cambios, con su `LICENSE`, sin el instalador `npx skills`. En Windows sus validadores se niegan a leer archivos (falta `O_NOFOLLOW`): ahí sólo modo guía, o la auditoría completa en WSL | No | 2027-02-20 |
 | Guías de [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Google Chrome: guías en CC-BY 4.0, código en Apache-2.0. Commit `64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65` | Las 210 guías de plataforma web, leídas en local por nuestra skill [modern-web](skills/modern-web/SKILL.md). Sin su skill original: ejecuta `npx -y modern-web-guidance@latest` en cada consulta y se declara obligatoria para todo HTML y CSS | No | 2027-02-20 |
+
+`ub-mode` se copió el 2026-12-13 con su `LICENSE` y un
+[aviso](skills/ub-mode/NOTICE.md) que enumera los tres cambios. Los gates de calidad
+no se instalan: `crapper`, `dryer` y `mutator` crean un `.venv`, descargan
+dependencias y ejecutan tests; quedan en
+[Pendientes de evaluar](#pendientes-de-evaluar). `uml-viewer` necesita Clojure y Java
+21 y queda fuera del flujo.
 
 Instalación de `security-audit` en el commit fijado, en Git Bash:
 
@@ -173,3 +182,4 @@ Hay que leerlo con cuidado:
 | Herramienta | Qué hace | Dudas antes de admitirla |
 |---|---|---|
 | [context-mode](https://github.com/mksglu/context-mode) | Guarda la salida de las herramientas en SQLite con búsqueda FTS5 para que no llene el contexto. Local, sin telemetría, compatible con Claude Code y OpenCode | Es Elastic License 2.0 (ELv2), de Mert Koseoglu: código disponible, no abierto. ¿Choca con Engram (memoria) y Headroom (lectura de archivos grandes)? Sus hooks interceptan las mismas llamadas |
+| [crapper](https://github.com/unclebob/crapper), [dryer](https://github.com/unclebob/dryer), [mutator](https://github.com/unclebob/mutator) | Gates de CRAP (<10), duplicación (≥0.8) y mutación; detectan complejidad, copia y tests que no matan mutantes. Crean `.venv` e instalan dependencias | Leer su código, probarlos en Windows con `py` y un proyecto real, y decidir si el mantenimiento compensa. No se instalan por defecto |
