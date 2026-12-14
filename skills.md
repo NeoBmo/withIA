@@ -152,9 +152,18 @@ cada fuente. Si dos skills hacen lo mismo, gana la que ya usamos.
 | [industrial-brutalist-ui](https://github.com/Leonxlnx/taste-skill-classics) | Un estilo visual mecánico, con carácter. Manual | Leonxlnx, MIT | 0 | 0 | Medio | Mantener |
 | [security-audit](https://github.com/cloudflare/security-audit-skill) | Auditoría de seguridad defensiva con hallazgos verificados por otro agente; modo guía por defecto | Cloudflare, MIT | 0 | 359 | Sin datos | Vigilar |
 | [web-design-guidelines](https://github.com/vercel-labs/web-interface-guidelines), *sin evaluar* | Revisa UI contra una guía remota que descarga en cada uso, fijada a un commit en nuestra copia | Vercel, licencia sin confirmar | 0 | 209 | Bajo | Retirar |
+| [app-store-compliance](https://github.com/mjmirza/app-store-compliance) | Audita una app iOS/Android antes de enviarla: rechazos, privacidad, cuenta, compras y formulario de datos | Mirza Iqbal, OpenRoots Agent License 2.3 (no open source; gratis para individuos) | 0 | 10408 | Sin datos | Vigilar |
+| [unslop](https://github.com/heydamir/unslop) | Quita el aspecto de IA de una interfaz: dirección, espaciado, color, iconos, copy, tipos, detalles y movimiento | Damir Sokolovsky, CC BY 4.0 | 0 | 32956 | Sin datos | Vigilar |
+| [logo-design](https://github.com/kaankiziltug/logo-design-skill) | Diseña un logo de principio a fin: brief, conceptos, SVG, pruebas a 16 px y variantes; 1.432 SVG de referencia local | Kaan Kızıltuğ, MIT; la biblioteca de marcas no se redistribuye | 0 | 17853 | Sin datos | Vigilar |
 
 `web-design-guidelines` es la propuesta más clara: no tiene usos y se solapa con
 `web-quality-gate` y con [rules/frontend.md](rules/frontend.md).
+
+`app-store-compliance`, `unslop` y `logo-design` entraron el 2026-12-12/13 y aún
+no se usan en un proyecto real. Se enlazan y no se copian a withIA: la primera no
+es open source; la segunda es CC BY 4.0; la tercera incluye una biblioteca de
+marcas que no se redistribuye. El render de `unslop` y el vídeo no se probaron por
+falta de Playwright/ffmpeg; `logo-design` necesita revisión humana de los PNG.
 
 ### Plugins
 

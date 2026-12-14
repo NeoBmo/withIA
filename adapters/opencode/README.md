@@ -27,6 +27,17 @@ Windows 11. En macOS y Linux no se ha probado.
 secretos o los comandos destructivos, añádelas tú en `permissions`: no las hemos
 probado.
 
+## Modelos gratuitos
+
+La regla es coste 0, estado `active` y revisión cruzada entre familias
+([rules.md](rules.md)). En nuestra instalación (2026-12-14), la coordinación y la
+revisión usan DeepSeek V4.1 Flash (1,3 s y 5/5 en una prueba corta de cinco tareas;
+200k de contexto); la planificación y el código usan Muse Ember 1.1 (1M; 4,5/5;
+imagen, vídeo y PDF); la reserva rápida es Nemotron 3.5 Lightning o Flint 1.1
+(1,4-1,5 s; 262k). Tidepool falló upstream y no es respaldo. No es una
+recomendación permanente: el catálogo cambia y los IDs se verifican con
+`check-free-models.mjs`. La prueba no es un bake-off.
+
 ## Instalar
 
 Es parte de la [instalación de OpenCode](../other-agents.md#opencode), no un extra:
