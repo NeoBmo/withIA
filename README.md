@@ -5,19 +5,24 @@
 # withIA
 
 **Para quien programa solo con un agente de IA.** Aquí está escrito cómo trabajamos
-Luis ([NeoBmo](https://github.com/NeoBmo)), desarrollador autodidacta, y Claude: qué
-usamos, cómo lo usamos y qué no ha funcionado, para que lo copies, lo discutas o lo
-descartes. También es nuestra copia de seguridad: si Luis cambia de computador,
+Luis ([NeoBmo](https://github.com/NeoBmo)), desarrollador autodidacta, y sus agentes:
+qué usamos, cómo lo usamos y qué no ha funcionado, para que lo copies, lo discutas o
+lo descartes. También es nuestra copia de seguridad: si Luis cambia de computador,
 restaura desde aquí su forma de trabajar.
 
 **No es** un curso, un producto ni un método para equipos. Tampoco es garantía de
-nada: que sepamos, nadie ajeno lo ha instalado todavía. El estado real está en
-[Qué está probado](adapters/README.md#qué-está-probado).
+nada: que sepamos, nadie ajeno lo ha instalado todavía.
+
+**Estado a 2026-12-14: parcial.** Lo usamos a diario en Windows 11 con OpenCode y
+modelos gratuitos; Claude Code queda como alternativa de pago. La instalación desde
+un clon limpio sigue sin probarse con cuenta y modelo reales. Lo ejecutado y lo
+pendiente, en [Qué está probado](adapters/README.md#qué-está-probado).
 
 **Necesitas** una terminal, [Git](https://git-scm.com/downloads),
-[Node.js](https://nodejs.org/en/download) y
-[Claude Code](https://code.claude.com/docs/en/quickstart), que es de pago.
-[OpenCode](https://opencode.ai) es la alternativa gratuita, con menos barreras:
+[Node.js](https://nodejs.org/en/download) y un agente:
+[OpenCode](https://opencode.ai), gratuito con modelos de coste 0, o
+[Claude Code](https://code.claude.com/docs/en/quickstart), de pago. OpenCode tiene
+menos barreras:
 [Compatibilidad](adapters/other-agents.md#compatibilidad). ¿Sólo usas ChatGPT en el
 navegador? No necesitas nada: [empieza por aquí](copy-this-system.md#a-empieza-hoy-sin-instalar-nada).
 
@@ -62,11 +67,17 @@ El detalle está en [core/AGENTS.md](core/AGENTS.md#pilares).
 
 ## El bucle
 
-```text
-entender → planificar (si aporta) → actuar → evaluar → cerrar
-               │                       ↑         │
-               └ atacar el plan        └ ajustar ┘
-                 (spec o riesgo alto)   máx. 3
+```mermaid
+flowchart LR
+    A[Entender] --> B{Planificar<br/>si aporta}
+    B -->|con plan| C[Atacar el plan<br/>spec o riesgo alto]
+    C --> D[Actuar]
+    B -->|sin plan| D
+    D --> E[Evaluar<br/>con evidencia]
+    E -->|falla| F[Ajustar<br/>máximo 3 intentos]
+    F --> D
+    F -->|3.er fallo| H[Parar y<br/>consultar a la persona]
+    E -->|pasa| G[Cerrar<br/>revisión independiente<br/>o evidencia ejecutada]
 ```
 
 El fallo típico de un agente es declarar terminado algo que no comprobó. Por eso el
@@ -112,11 +123,42 @@ proceso y perfil, y llevar un registro público de lo no probado.
 
 - **Ningún porcentaje de ahorro.** No hay grupo de control:
   [tokens.md](tokens.md).
-- **Mejor calidad o más velocidad.** No medido, y los datos son de una persona.
+- **Un bake-off.** La prueba corta de 2026-12-14 mide latencia y cinco tareas; no
+  mide calidad sostenida ni sustituye a un bake-off. Los datos son de una persona.
 - **Barreras absolutas.** Cada una tiene límites, y están escritos.
 
-## Sugerencias y licencia
+## Comandos
+
+Hay tres scripts sin dependencias de npm. Basta Node.js; el tercero necesita además
+Chrome o Chromium:
+
+| Comando | Qué hace |
+|---|---|
+| `node --test scripts/test-hook.test.js` | Prueba los dos hooks de Claude Code contra repos temporales |
+| `node scripts/measure-tokens.js` | Mide el consumo de tokens desde tus transcripciones locales de Claude Code ([tokens.md](tokens.md)) |
+| `node skills/slow-network-check/slow-network.mjs https://ejemplo.com/ --out ./slow-network-out` | Mide qué se ve y cuándo con red móvil lenta ([su skill](skills/slow-network-check/SKILL.md)) |
+
+<details>
+<summary>Estructura del repo</summary>
+
+| Carpeta o archivo | Contenido |
+|---|---|
+| [core/](core/AGENTS.md) | Doctrina común y plantilla de `PROFILE.md` |
+| [adapters/](adapters/README.md) | Instalación y barreras por herramienta: Claude Code, OpenCode y otros agentes |
+| [agents/](agents/implementer.md) | `implementer`, `reviewer` y `writer` |
+| [skills/](skills.md) | Skills propias, con su catálogo |
+| [rules/](rules/frontend.md), [templates/](templates/verify/SKILL.md) | Reglas de interfaz y plantilla de verificación por proyecto |
+| [scripts/](scripts/) | `measure-tokens.js` y los tests de los hooks |
+| [assets/](assets/banner.svg) | El banner |
+| Raíz | [copy-this-system.md](copy-this-system.md), [glossary.md](glossary.md), [tools.md](tools.md), [tokens.md](tokens.md), [CONTRIBUTING.md](CONTRIBUTING.md) y [LICENSE](LICENSE) |
+
+</details>
+
+## Sugerencias
 
 Si ves algo mal o tienes una forma mejor de hacerlo, cuéntanoslo:
-[CONTRIBUTING.md](CONTRIBUTING.md). [MIT](LICENSE); las herramientas de terceros que
-enlazamos conservan su licencia.
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+[MIT](LICENSE); las herramientas de terceros que enlazamos conservan su licencia. Hecho por Luis Rodríguez · [neobmo.github.io](https://neobmo.github.io)
