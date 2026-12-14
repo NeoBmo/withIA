@@ -160,10 +160,11 @@ cada fuente. Si dos skills hacen lo mismo, gana la que ya usamos.
 `web-quality-gate` y con [rules/frontend.md](rules/frontend.md).
 
 `app-store-compliance`, `unslop` y `logo-design` entraron el 2026-12-12/13 y aún
-no se usan en un proyecto real. Se enlazan y no se copian a withIA: la primera no
-es open source; la segunda es CC BY 4.0; la tercera incluye una biblioteca de
-marcas que no se redistribuye. El render de `unslop` y el vídeo no se probaron por
-falta de Playwright/ffmpeg; `logo-design` necesita revisión humana de los PNG.
+no se usan en un proyecto real. Se enlazan y no se copian a withIA:
+`app-store-compliance` no es open source; `logo-design` incluye una biblioteca de
+marcas que no se redistribuye; `unslop` es CC BY 4.0 y conserva su aviso. El
+render de `unslop` y el vídeo no se probaron por falta de Playwright/ffmpeg;
+`logo-design` necesita revisión humana de los PNG.
 
 ### Plugins
 

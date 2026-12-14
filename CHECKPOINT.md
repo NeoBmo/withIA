@@ -1,5 +1,8 @@
 # Checkpoint de la base
 
+> **Nota 2026-12-14:** esta instantánea es histórica. El estado vivo está en
+> [README.md](README.md) y en [Qué está probado](adapters/README.md#qué-está-probado).
+
 Instantánea revisada el **2026-12-11** sobre el commit `667c369` de la rama
 `docs/pillars`. No es doctrina: fija qué hay, qué se probó y qué falta antes de
 añadir cualidades nuevas. Cuando algo cambie, se sustituye; no crece por
