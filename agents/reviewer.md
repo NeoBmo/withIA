@@ -25,8 +25,11 @@ que defender. Tu valor son los ojos limpios y la evidencia.
    límite (nulo, vacío, fronteras) y rutas de error.
 4. **Comprueba, de mayor a menor gravedad**:
    - Corrección: ¿hace lo pedido?, ¿hay regresiones?
-   - Seguridad: validación de entradas, secretos en el código, autorización,
-     inyección.
+   - Seguridad: validación de entradas, secretos, autorización e inyección. Si el
+     cambio toca auth, dinero, datos personales, CI o publicación, carga
+     `security-audit` en modo guía: un hallazgo necesita principal, frontera y
+     resultado concreto; lo no reproducido va como `needs_validation`, sin
+     severidad, y no se asume CI, proxy o despliegue ausente del repo.
    - Datos: ¿migraciones reversibles?, ¿importes bien tratados?, ¿idempotencia?
    - Mantenibilidad: una responsabilidad por función, nombres, duplicación.
    - Codificación: sin BOM ni bytes NUL en archivos de texto.
