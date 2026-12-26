@@ -102,7 +102,33 @@ la copia de skills sobra.
 En ambos, Engram es opcional. La lista de modelos gratuitos no se publica aquí
 porque cambia rápido: compruébala con la tool `models`.
 
-### Codex: agente en TOML
+### Codex
+
+Las reglas propias están en [`codex/rules.md`](codex/rules.md). Si ya tienes un
+documento global, guárdalo antes:
+
+```bash
+mkdir -p ~/.codex ~/.agents/skills
+```
+
+```bash
+cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak
+```
+
+```bash
+cat core/AGENTS.md ~/PROFILE.md adapters/codex/rules.md > ~/.codex/AGENTS.md
+```
+
+```bash
+cp -rn skills/* ~/.agents/skills/
+```
+
+`~/.agents/skills` es la ruta personal que
+[documenta OpenAI](https://learn.chatgpt.com/docs/build-skills), consultada el
+2026-12-26. OpenCode también la lee: si ya copiaste las skills a su carpeta, puede
+encontrarlas repetidas.
+
+#### Agentes en TOML
 
 Codex no usa el Markdown de `agents/`: pide un TOML por agente, con `name`,
 `description` y `developer_instructions`. Permisos, sandbox y MCP se heredan de
@@ -123,14 +149,10 @@ No editas archivos. Cierras con APROBADO o CAMBIOS_NECESARIOS, con evidencia.
 
 1. **Documento**: busca su archivo global en la tabla de
    [Compatibilidad](#compatibilidad) o en su documentación, y concatena proceso y
-   perfil. Ejemplo con Codex:
+   perfil. Cambia la ruta de ejemplo por la de tu agente:
 
    ```bash
-   mkdir -p ~/.codex
-   ```
-
-   ```bash
-   cat core/AGENTS.md ~/PROFILE.md > ~/.codex/AGENTS.md
+   cat core/AGENTS.md ~/PROFILE.md > ~/.config/mi-agente/AGENTS.md
    ```
 
    Si no tiene archivo global, pega ese texto en su ajuste de instrucciones o
@@ -138,7 +160,7 @@ No editas archivos. Cierras con APROBADO o CAMBIOS_NECESARIOS, con evidencia.
 2. **Skills**: copia `skills/` a su ruta. `SKILL.md` sigue el estándar abierto
    [Agent Skills](https://agentskills.io), y sólo estos campos son portables:
    `name`, `description`, `license`, `compatibility`, `metadata` y
-   `allowed-tools`. Ejemplo con Codex:
+   `allowed-tools`. Ejemplo con la ruta que comparten varias herramientas:
 
    ```bash
    mkdir -p ~/.agents/skills
