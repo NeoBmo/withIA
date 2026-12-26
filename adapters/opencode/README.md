@@ -22,6 +22,7 @@ Windows 11. En macOS y Linux no se ha probado.
 | `git reset --hard`, `git clean`, `rm -rf` | **Sin regla** | `deny` en su forma literal |
 | `git push --force` | Cae en el `ask` de `git push`, sin `deny` | `deny` en su forma literal |
 | Archivos con BOM o bytes NUL | Sin aviso | Aviso de `check-encoding` |
+| Aflojar un test existente para que pase | Sin aviso: sólo la instrucción y el revisor | Aviso de `check-test-weakening` |
 
 `permissions.jsonc` no trae ninguna regla `deny`. Si quieres frenar la lectura de
 secretos o los comandos destructivos, añádelas tú en `permissions`: no las hemos

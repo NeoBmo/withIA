@@ -264,7 +264,8 @@ Ejemplo: dos mesas con copias del mismo plano. Dos agentes en paralelo no se pis
 
 *Test-Driven Development, desarrollo guiado por pruebas.* Escribir primero el test
 que falla y después el código que lo hace pasar.
-Ejemplo: decidir el examen antes de estudiar. Aquí es útil, no obligatorio.
+Ejemplo: decidir el examen antes de estudiar. Aquí es el modo por defecto si
+hay una prueba honesta posible: ver [Tests honestos](core/AGENTS.md#tests-honestos).
 
 ### Runner
 

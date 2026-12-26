@@ -13,8 +13,8 @@ restaura desde aquí su forma de trabajar.
 **No es** un curso, un producto ni un método para equipos. Tampoco es garantía de
 nada: que sepamos, nadie ajeno lo ha instalado todavía.
 
-**Estado a 2026-12-14: parcial.** Lo usamos a diario en Windows 11 con OpenCode y
-modelos gratuitos; Claude Code queda como alternativa de pago. La instalación desde
+**Estado a 2026-12-26: parcial.** Lo usamos a diario en Windows 11 con OpenCode
+y Claude Code; ninguno es el principal. La instalación desde
 un clon limpio sigue sin probarse con cuenta y modelo reales. Lo ejecutado y lo
 pendiente, en [Qué está probado](adapters/README.md#qué-está-probado).
 
@@ -41,8 +41,8 @@ navegador? No necesitas nada: [empieza por aquí](copy-this-system.md#a-empieza-
 Una persona sólo puede hacer una tarea a la vez. Luis trabaja solo, de la idea a la
 revisión, y en ese trabajo la IA es amigo, maestro y compañero: no sólo acelera,
 también evalúa, corrige y prueba. La persona aporta el criterio, que es creatividad
-aprendida del entorno, y decide. Un modelo predice qué texto sigue según el
-[contexto](glossary.md#contexto): por eso resuelve problemas complejos y por eso
+aprendida del entorno, y decide: la IA la acompaña, no la
+reemplaza. Un modelo predice qué texto sigue según el [contexto](glossary.md#contexto): por eso resuelve problemas complejos y por eso
 nada se da por bueno sin comprobarlo.
 
 ## Los cuatro pilares
@@ -134,7 +134,7 @@ Chrome o Chromium:
 
 | Comando | Qué hace |
 |---|---|
-| `node --test scripts/test-hook.test.js` | Prueba los dos hooks de Claude Code contra repos temporales |
+| `node --test scripts/test-hook.test.js` | Prueba los tres hooks de Claude Code contra repos temporales |
 | `node scripts/measure-tokens.js` | Mide el consumo de tokens desde tus transcripciones locales de Claude Code ([tokens.md](tokens.md)) |
 | `node skills/slow-network-check/slow-network.mjs https://ejemplo.com/ --out ./slow-network-out` | Mide qué se ve y cuándo con red móvil lenta ([su skill](skills/slow-network-check/SKILL.md)) |
 

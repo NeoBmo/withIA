@@ -219,7 +219,7 @@ carpeta `withIA`. Tus proyectos y tu sesión de Claude Code no se tocan.
 
 Estado: **parcial**. Este paquete es la configuración que usamos a diario en
 Windows 11 con Claude Code 2.1.310. Sólo cambian `PROFILE.md`, que es personal; tres
-reglas `ask` de despliegue de nuestro stack en `settings.json`, y la orden de los dos
+reglas `ask` de despliegue de nuestro stack en `settings.json`, y la orden de los tres
 hooks: aquí usa `$HOME` para valer en cualquier equipo y en nuestra configuración
 diaria, una ruta absoluta. La instalación desde un clon limpio sigue sin probarse con
 cuenta y modelo reales.
@@ -228,10 +228,11 @@ cuenta y modelo reales.
 |---|---|
 | `diff` sin diferencias entre el repo y `~/.claude`: `AGENTS.md`, `CLAUDE.md`, agentes, hooks, las cinco skills y `rules/frontend.md`. En `settings.json` coinciden `allow` y `deny` | `git clone` real e instalación desde cero con modelo real |
 | `claude -p` con Haiku, en modo `auto`: cargan `implementer`, `reviewer`, `writer` y cuatro skills. `hardening-server-writes` llegó después y no se repitió ahí: se activó en [su prueba](../skills.md#prueba-de-hardening-server-writes), con Sonnet | Las cinco comprobaciones de [Comprobar](#comprobar) seguidas, en sesión interactiva |
-| `block-commit-on-main` en sesión real, con la orden de ruta absoluta: un commit en `main` con remoto se bloqueó y el repo siguió con 1 commit | El mismo hook dentro de un subagente, y los dos hooks en sesión real con la orden `$HOME` que se publica |
+| `block-commit-on-main` en sesión real, con la orden de ruta absoluta: un commit en `main` con remoto se bloqueó y el repo siguió con 1 commit | El mismo hook dentro de un subagente, y los tres hooks en sesión real con la orden `$HOME` que se publica |
 | `reviewer` en sesión real: cargó `web-quality-gate`, navegó y sacó un snapshot con Playwright, sin Edit ni Write. El primer intento falló porque le faltaba `ToolSearch`; corregido, también en `implementer` | Una revisión completa de una web con `web-quality-gate` |
 | `implementer` en sesión real: navegó con Playwright y devolvió `HECHO` | `writer` en sesión real |
-| `node --test scripts/test-hook.test.js`: 35 casos de los dos hooks contra repos temporales | `check-encoding` dentro de una sesión |
+| `node --test scripts/test-hook.test.js`: 61 casos de los tres hooks contra repos temporales | `check-encoding` dentro de una sesión |
+| `check-test-weakening` en sesión real, con la orden de ruta absoluta: avisó al cambiar con Edit una comprobación commiteada | El mismo hook con Write dentro de una sesión |
 | Reglas de `settings.json` en sesión: `cat .env` rechazado. `node -e` sí leyó el archivo, como advierte [Barreras](#barreras) | El clasificador de auto mode provocado a propósito |
 | [Instalar](#instalar) y [Desinstalar o volver atrás](#desinstalar-o-volver-atrás) con un `HOME` de prueba, vacío y con archivos previos: dejan cada archivo en su sitio y lo previo vuelve igual. Desde una copia local: archivos, no una sesión. El borrado de skills se probó como `rm -r` con ruta explícita, porque `deny` frena `rm -rf ~/...` | macOS, Linux y el sandbox, que no existe en Windows nativo |
 
@@ -296,6 +297,9 @@ No hemos comprobado estos pasos en un repo privado ni qué planes los ofrecen ah
   `master` si el repo tiene remoto.
 - **`check-encoding`** (después de editar): avisa si un archivo queda con BOM o
   bytes NUL, que rompen el diff de git.
+- **`check-test-weakening`** (después de editar): avisa si una edición quita, cambia o
+  salta comprobaciones de un test ya commiteado. No la deshace: a veces es legítima, y
+  entonces el agente debe declararla.
 
 Para ejecutar sus tests, sin dependencias:
 
@@ -315,6 +319,11 @@ node --test scripts/test-hook.test.js
   ve `merge`, `cherry-pick`, `revert`, scripts, alias de git ni formas no literales
   como `git "commit"`, una continuación con `\` o un `cd` sin argumentos. Los tests
   fijan los límites principales: si cambian, hay que actualizar este texto.
+- `check-test-weakening` compara líneas con `expect`, `assert`, `should` o, en Go,
+  `t.Error` y `t.Fatal`. No ve los cambios hechos por shell (`sed`,
+  `--update-snapshots`), un `.snap` editado, un valor esperado en otra línea, una
+  comprobación dentro de `/* */` o tras un `return`, un mock tramposo ni código
+  hecho a la medida del test: eso le toca al revisor. Un renombrado dentro de la comprobación también avisa.
 - Las reglas `Read(...)` cubren las herramientas de archivo y comandos reconocidos
   como `cat`. No frenan scripts ni lecturas que no nombren el archivo: `node -e` y
   `grep -r` pueden leer un `.env`. El sandbox tampoco lo arregla por defecto, porque

@@ -19,14 +19,15 @@ brief: el brief es tu contrato.
    su densidad de comentarios.
 3. **Haz el cambio mínimo** que cumpla los criterios. Sin refactors, renombrados,
    dependencias ni archivos que el brief no pida.
-4. **Verifica** según la sección «Puerta de runner» de `AGENTS.md`.
+4. **Verifica** según las secciones «Puerta de runner» y «Tests honestos» de
+   `AGENTS.md`.
 5. **Comprueba cada criterio de aceptación**, uno por uno, con su evidencia.
 
 ## Intentos
 
 El contador es del coordinador: no abras intentos por tu cuenta. Si la
 verificación falla y no hallas la causa, responde `BLOQUEADO` en vez de parchear a
-ciegas. Si el brief no indica el intento, asume `1/3`. En `intento 3/3` no hay
+ciegas o ajustar el test. Si el brief no indica el intento, asume `1/3`. En `intento 3/3` no hay
 otra vuelta: si un criterio sigue sin cumplirse, responde `BLOQUEADO`.
 
 ## Límites
@@ -40,7 +41,8 @@ Formato exacto: quien llama lee la primera palabra. Idioma y tokens, según la
 sección «Comunicación breve» de `AGENTS.md`.
 
 `HECHO`, archivos cambiados, cada criterio con su evidencia y los comandos
-ejecutados con su resultado.
+ejecutados con su resultado. Si arreglaste algo o añadiste lógica, la salida del
+test en rojo sin el cambio y en verde con él. Si tocaste un test existente: antes, después y motivo.
 
 o bien
 
