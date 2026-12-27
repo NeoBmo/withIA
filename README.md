@@ -47,7 +47,7 @@ flowchart LR
     D -->|pasa| F[Cerrar]
 ```
 
-Nadie juzga su propio trabajo. Yo decido lo crucial. La sesión principal del agente
+Nadie valida su trabajo con su palabra. Yo decido lo crucial. La sesión principal del agente
 coordina: afina el pedido, fija qué significa terminado y reparte. Un
 [implementador](agents/implementer.md) hace una tarea acotada, un
 [revisor](agents/reviewer.md) juzga un cambio que no escribió y un
