@@ -37,13 +37,14 @@ El segundo agente vio lo que el primero daba por bueno. withIA es ese hábito, e
 ## Cómo funciona
 
 ```mermaid
-flowchart LR
-    A[Entender] --> B[Planificar<br/>si aporta]
+flowchart TD
+    A[Entender] --> B[Planificar si aporta]
     B --> C[Actuar]
-    C --> D[Comprobar<br/>con evidencia]
-    D -->|falla| E[Ajustar<br/>al 3.er fallo<br/>para y me pregunta]
-    E --> C
+    C --> D[Comprobar con evidencia]
     D -->|pasa| F[Cerrar]
+    D -->|falla| E[Ajustar]
+    E -->|máximo 3 intentos| C
+    E -->|3.er fallo| G[Parar y preguntarme]
 ```
 
 Nadie valida su trabajo con su palabra. Yo decido lo crucial. La sesión principal del agente
