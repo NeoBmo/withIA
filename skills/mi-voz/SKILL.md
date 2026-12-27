@@ -1,6 +1,6 @@
 ---
 name: mi-voz
-description: "Escribe, reescribe y corrige prosa personal en español con la voz de Luis: entradas de blog (reflexión, historia, curiosidad, enseñanza), «Sobre mí», páginas de proyecto y textos de portafolio. Úsala siempre que pida redactar o dar forma a un texto propio, convertir notas en un borrador, reescribir algo para que suene como él, revisar si un texto suena a IA o pulir un borrador, aunque no nombre la skill. No para README, documentación técnica, correos de cliente ni textos legales."
+description: "Escribe, reescribe y corrige prosa personal en español con la voz de Luis: entradas de blog (reflexión, historia, curiosidad, enseñanza), «Sobre mí», páginas de proyecto, textos de portafolio y la prosa de un README (con `readme-craft`). Úsala siempre que pida redactar o dar forma a un texto propio, convertir notas en un borrador, reescribir algo para que suene como él, revisar si un texto suena a IA o pulir un borrador, aunque no nombre la skill. No para documentación técnica, correos de cliente ni textos legales."
 ---
 
 # Mi voz
@@ -9,8 +9,8 @@ Escribe como Luis, no como un modelo. La voz está en `references/voz.md` y en `
 
 ## Qué es y qué no
 
-- **Sí**: blog personal, «Sobre mí», páginas de proyecto, descripciones de portafolio, textos de presentación.
-- **No**: README (`readme-craft`), documentación técnica, textos legales (`legal-compliance`), copy de interfaz, correos de cliente. Si el encargo cae fuera, dilo y no lo fuerces.
+- **Sí**: blog personal, «Sobre mí», páginas de proyecto, descripciones de portafolio, textos de presentación y README. En un README, esta skill pone la voz y `readme-craft`, la estructura.
+- **No**: documentación técnica, textos legales (`legal-compliance`), copy de interfaz, correos de cliente. Si el encargo cae fuera, dilo y no lo fuerces.
 
 ## Detecta el encargo
 
@@ -27,7 +27,7 @@ Si hay dos modos posibles y la diferencia cambia el resultado, pregunta una sola
 
 Fija en 2-3 líneas, para que él pueda corregir:
 
-1. **Registro**: blog (reflexión, historia, curiosidad o enseñanza) o proyecto (por qué, para qué, cómo, en qué va, «Sobre mí», descripción corta).
+1. **Registro**: blog (reflexión, historia, curiosidad o enseñanza) o proyecto (por qué, para qué, cómo, en qué va, «Sobre mí», descripción corta) o README.
 2. **Lector y propósito**: para quién es y qué debe llevarse.
 3. **Extensión**: la que el tema pida; si no hay límite, propón una y justifícala en una línea.
 4. **Lo que no se puede tocar**: ideas, datos, anécdotas y expresiones que él ya dio.
@@ -36,9 +36,9 @@ Si falta un dato que cambia el texto, pregunta; no lo inventes.
 
 ## Flujo
 
-1. **Registro y modo.** Lee `references/voz.md`, `references/muestras.md` y el archivo del registro: `references/blog.md` o `references/proyectos.md`.
+1. **Registro y modo.** Lee `references/voz.md`, `references/muestras.md` y el archivo del registro: `references/blog.md`, `references/proyectos.md` o `references/readme.md`.
 2. **Idea central.** Redúcela a una frase. Si el texto no la tiene, díselo en vez de inventarla.
-3. **Esqueleto.** Ordena antes de escribir prosa: qué va primero, qué explica, qué cierra. En proyectos, usa el patrón de `proyectos.md`; en blog, el de `blog.md`.
+3. **Esqueleto.** Ordena antes de escribir prosa: qué va primero, qué explica, qué cierra. En proyectos, usa el patrón de `proyectos.md`; en blog, el de `blog.md`; en README, el de `readme-craft`.
 4. **Borrador.** Aplica voz, registro y `references/anti-slop.md`. Las muestras reales de `references/muestras.md` mandan sobre las reglas si hay conflicto; si el conflicto es real, avísalo.
 5. **Autoexamen.** Pasa la lista de «Antes de entregar».
 6. **Entrega.** Usa el formato de salida. Máximo una pregunta.

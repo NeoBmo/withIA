@@ -26,6 +26,7 @@ La misma persona, distinta densidad. Elige uno y no los mezcles.
 | Registro | Frase | Párrafo | Qué manda |
 |---|---|---|---|
 | Proyecto | 8-20 palabras | 3-5 frases | Claridad y hechos |
+| README | 8-20 palabras | 2-4 frases | Que lo entienda alguien ajeno |
 | Blog: reflexión | 15-35, con aire | 4-7 | Emoción precisa y ritmo |
 | Blog: historia | 10-25 | 3-6 | Orden cronológico |
 | Blog: curiosidad | 8-18 | 2-4 | Un dato fuerte |

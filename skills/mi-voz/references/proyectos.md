@@ -1,6 +1,6 @@
 # Proyectos
 
-Prosa de portafolio y presentación: «Sobre mí», páginas de proyecto, descripciones cortas, estados. No es documentación técnica ni README.
+Prosa de portafolio y presentación: «Sobre mí», páginas de proyecto, descripciones cortas, estados. No es documentación técnica; los README tienen su registro en `readme.md`.
 
 ## El patrón
 

@@ -1,6 +1,6 @@
 ---
 name: readme-craft
-description: Escribe o audita el README de un repo para que tenga identidad y voz propias, no una plantilla. Puntúa con una rúbrica, crea un banner SVG con modo claro y oscuro, y marca con TODO lo que no puede verificar. Usar al crear o rehacer un README, o si piden "readme", "audita el readme", "que no sea plano", "write a README", "review this README".
+description: Escribe o audita el README de un repo para que tenga identidad y voz propias, no una plantilla. Puntúa con una rúbrica, crea un banner SVG con dos escenas en loop, y marca con TODO lo que no puede verificar. Usar al crear o rehacer un README, o si piden "readme", "audita el readme", "que no sea plano", "write a README", "review this README".
 ---
 
 # README con carácter
@@ -12,6 +12,18 @@ Esta skill hace dos cosas con la misma rúbrica:
 - **Auditar**: puntúa un README existente y propone arreglos, sin editar nada.
 
 Si no está claro cuál de las dos se pide, pregunta.
+
+## Para quién
+
+Lo abre alguien que no estuvo en la conversación. Piensa en tres personas, en este orden:
+
+1. **Un curioso**: qué es y por qué existe, sin conocer sus palabras.
+2. **Un reclutador**: qué problema viste, qué decidiste y por qué.
+3. **Alguien del oficio**: cómo está hecho, cómo se prueba y cómo se mejora.
+
+El fallo que más se repite es el README que lo dice todo y no explica nada, como si la
+IA hablara consigo misma. Si un párrafo sólo lo entiende quien hizo el proyecto,
+reescríbelo.
 
 ## Qué buscamos
 
@@ -25,6 +37,9 @@ Si no está claro cuál de las dos se pide, pregunta.
    `<!-- TODO: ... -->`.
 5. **Funciona en GitHub tal cual**, en tema claro, en tema oscuro y en móvil.
 6. **Se adapta al tipo de proyecto.** Ver [Por tipo de proyecto](#por-tipo-de-proyecto).
+7. **Completo y corto.** Unas dos pantallas a la vista; lo demás, plegado o enlazado.
+8. **Se puede replicar.** Si el proyecto es abierto, una persona o un agente encuentra
+   los pasos exactos, las piezas y el porqué de cada una.
 
 **Vetado**, porque es el sello del README genérico de IA:
 
@@ -43,8 +58,7 @@ Antes de escribir o auditar, fija:
 
 1. **Tipo de proyecto**: web o app, portafolio o sitio personal, librería o CLI,
    metodología o documentación, experimento o aprendizaje.
-2. **Público**: quién llega al repo y qué viene a buscar (usarlo, contratarte,
-   aprender o contribuir).
+2. **Público**: cuál de los lectores de [Para quién](#para-quién) pesa más aquí.
 3. **Idioma**: el que ya usa el repo. Si es nuevo o está mezclado, pregunta.
 4. **Identidad**: búscala en el propio proyecto, en este orden: logo o assets,
    tokens de color (variables CSS, configuración de Tailwind, tema), tipografía, el
@@ -56,6 +70,43 @@ de los dos. Escribe el alcance en dos o tres líneas al inicio de tu respuesta, 
 que la persona pueda corregirlo.
 
 Si el proyecto tiene sus propias reglas de documentación, mandan las suyas.
+
+## Lo que el repo no cuenta
+
+El código dice qué hace el proyecto, casi nunca por qué existe. Búscalo primero en lo
+que la persona ya escribió (su portafolio, su blog, el README anterior). Lo que falte,
+pregúntalo en un solo mensaje:
+
+1. ¿Por qué lo hiciste? ¿Qué te molestaba o qué querías probar?
+2. ¿Para quién es?
+3. ¿Qué parte te gusta más o te costó más?
+
+De ahí sale el entusiasmo. Sin respuestas no se finge: queda un `TODO`.
+
+**La voz** es la de quien hizo el proyecto. Si está instalada una skill con su voz, como
+`mi-voz`, úsala para la prosa. Si no, toma dos o tres textos suyos como referencia, y si
+tampoco hay, escribe llano y en primera persona.
+
+## Estructura
+
+Un orden que funciona. Quita lo que el proyecto no necesite y titula con sus palabras:
+
+1. **Banner, título y abreboca**: una frase que dé ganas de leer la siguiente.
+2. **Por qué existe**: el problema y lo que movió a hacerlo.
+3. **Qué hace**: un caso de principio a fin o una captura, no una lista de funciones.
+4. **Cómo está hecho**: dos a cuatro decisiones con su razón. Una tecnología entra
+   cuando explica una decisión, no como inventario.
+5. **Pruébalo**: los pasos mínimos, exactos y en orden, para copiarlos tal cual.
+6. **En qué va**: qué funciona y qué falta, con fecha si cambia.
+7. **Mejóralo**: cómo proponer un cambio, si se aceptan.
+
+**Avisos.** Uno o dos en todo el README, cada uno junto al paso al que afecta:
+
+- `> [!WARNING]`: algo que puede sorprender, como «esto no está probado en Linux».
+- `> [!CAUTION]`: algo que puede hacer daño, como «sobrescribe tu configuración».
+
+Un ejemplo completo es el [README de withIA](https://github.com/NeoBmo/withIA#readme).
+Aprende cómo explica, no copies su aspecto.
 
 ## Lo que GitHub renderiza
 
@@ -75,29 +126,48 @@ creatividad va por estas vías.
 
 ## Banner SVG
 
-Un archivo, `assets/banner.svg` salvo que el repo ya use otra carpeta. Reglas:
+Un archivo, `assets/banner.svg` salvo que el repo ya use otra carpeta: **un SVG con dos
+escenas que cambian en loop**. Eso es lo único fijo. El estilo, la fuente, el logo y los
+colores salen de cada proyecto: uno será pixel art y otro, tinta sobre papel punteado.
+Si dos proyectos acaban con banners parecidos, algo se hizo mal.
 
-- `viewBox` ancho, del orden de 1280 × 320 a 420, y `width="100%"` en el `<img>`
-  del README.
-- Accesible: lo que lee un lector de pantalla es el `alt` del `<img>`, así que
-  describe la escena, no "banner". `role="img"`, `<title>` y `<desc>` dentro del SVG
-  sirven cuando alguien abre el archivo suelto.
-- Colores en variables CSS dentro del SVG, sacados de los tokens del proyecto, y un
-  `@media (prefers-color-scheme: dark)` que los redefina. Ese media query sigue el
-  tema del navegador o del sistema, que puede no coincidir con el tema elegido en
-  GitHub: pruébalo cambiando el del sistema. Si el banner tiene que seguir el de
-  GitHub, usa `<picture>` con dos archivos y compruébalo en el render.
-- Sin fuentes web ni recursos externos: un SVG usado como imagen no los carga. Usa
-  pilas de fuentes del sistema, o convierte a trazos el texto que tenga que verse
-  exacto.
-- Si anima, cada animación comunica algo, mueve sólo `transform` y `opacity`, y se
-  apaga con `@media (prefers-reduced-motion: reduce)` dentro del SVG.
-- Ligero: que pese decenas de KB, no cientos. Sin imágenes rasterizadas incrustadas
-  en base64.
-- El texto del banner no sustituye al `# Título` del README, que sigue existiendo
-  para lectores de pantalla y buscadores.
+**La idea primero.** Las dos escenas representan lo mismo, la característica principal
+del proyecto, vista de dos maneras: ilustración y pixel art, boceto y pantalla, página
+en blanco y página escrita. Propón dos o tres ideas en una línea cada una y deja que la
+persona elija; si ya tiene una imagen, se parte de ella.
 
-Un dibujo hecho a mano en SVG es un borrador: enséñalo y deja que la persona decida.
+**Dos caminos para montarlo:**
+
+- **Dibujado**: las dos escenas son grupos de vectores dentro del SVG. Pesa poco y sirve
+  para tipografía, diagramas y formas simples.
+- **Con imágenes**: si la persona trae ilustraciones, `banner-loop.mjs`, en la carpeta
+  de esta skill, las une sin dependencias:
+
+  ```bash
+  node banner-loop.mjs --a escena-1.webp --b escena-2.png --size 1280x549 --title "Mi proyecto" --out assets/banner.svg
+  ```
+
+  Las dos necesitan el mismo encuadre: si algo se mueve, el cambio parece un salto y no
+  una transformación. Añade `--pixelated` si la segunda es pixel art pequeño.
+
+**Reglas:**
+
+- `viewBox` ancho, del orden de 1280 × 320 a 560, y `width="100%"` en el `<img>`.
+- El `alt` del `<img>` es lo que lee un lector de pantalla: describe la escena, no
+  "banner".
+- Cada escena se queda al menos cinco segundos y el cambio dura uno o dos, sin
+  destellos. Con `prefers-reduced-motion` se queda quieta la primera, así que tiene que
+  entenderse sola.
+- Sin recursos externos: un SVG usado como imagen no los carga. Las imágenes y fuentes
+  van incrustadas; si no, usa fuentes del sistema o texto convertido a trazos.
+- Decenas de KB si es dibujado; hasta unos 400 KB si lleva imágenes.
+- Tiene que verse bien sobre el fondo claro y el oscuro de GitHub. Si es transparente,
+  usa `@media (prefers-color-scheme: dark)` dentro del SVG, que sigue el tema del
+  sistema, o `<picture>` con dos archivos, que sigue el de GitHub.
+- El texto del banner no sustituye al `# Título` del README.
+- Los logos e imágenes ajenos tienen dueño: avisa a la persona antes de publicarlos.
+
+El banner es un borrador hasta que la persona lo ve en movimiento y lo aprueba.
 
 ## Por tipo de proyecto
 
@@ -120,13 +190,14 @@ dilo y sigue. Anota lo que es verificable y de dónde sale: con eso se juzga
 ## Crear
 
 1. **Lee el repo** con [Lectura del repo](#lectura-del-repo).
-2. **Fija el alcance** con [Alcance](#alcance).
+2. **Fija el alcance** con [Alcance](#alcance) y reúne
+   [Lo que el repo no cuenta](#lo-que-el-repo-no-cuenta).
 3. **Escribe el gancho**: una frase que diga qué es y por qué importa, en la voz
    del proyecto. Escribe tres versiones y quédate con la más concreta.
 4. **Consigue la prueba visual.** Si es una web, haz la captura en un navegador
    real. Si no se puede, deja `<!-- TODO: captura de ... -->` en su sitio.
-5. **Escribe el cuerpo** en capas, con el patrón de su tipo.
-6. **Dibuja el banner** con [Banner SVG](#banner-svg).
+5. **Escribe el cuerpo** con [Estructura](#estructura) y lo que pide su tipo.
+6. **Monta el banner** con [Banner SVG](#banner-svg).
 7. **Audítalo tú** con la rúbrica. Si alguna nota es 0, arréglalo antes de
    entregar.
 8. **Comprueba el render.** Sin verlo en GitHub, en tema claro y oscuro y a menos
@@ -156,7 +227,7 @@ impide `CON CARÁCTER`: dilo en el informe.
 |---|---|---|---|
 | **Primera impresión** | Empieza por instalación, badges o un título sin más | Dice qué es, pero sin prueba visual o sin gancho | Identidad, gancho y prueba visual en la primera pantalla |
 | **Identidad** | Podría ser de cualquier repo | Algún rasgo propio, como un logo o un color | Colores, tono y recursos salen del proyecto y se reconocen |
-| **Voz** | Frases vacías o de plantilla | Correcta pero neutra | Se oye a alguien concreto, con frases específicas |
+| **Voz** | Frases vacías o de plantilla, o sólo la entiende quien hizo el proyecto | Correcta pero neutra, o no dice por qué existe | Se oye a alguien concreto que le explica a otra persona qué es y por qué lo hizo |
 | **Capas** | Muro de texto o todo al mismo nivel | Orden razonable, pero el detalle tapa lo esencial | Lo esencial primero; el detalle plegado o enlazado |
 | **Veracidad** | Afirma algo que el repo contradice o no sostiene, incluido un listado (estructura, comandos, funciones) que se presenta como completo y omite partes clave | Sin falsedades, pero con datos clave ausentes y sin `TODO` | Todo se sostiene en el repo, y lo que falta está marcado |
 | **Render** | Roto en algún tema, imágenes caídas o scroll horizontal en móvil | Se ve bien, con algún detalle: contraste en oscuro, `alt` vacío | Correcto en claro, oscuro y móvil, con `alt` útiles |
