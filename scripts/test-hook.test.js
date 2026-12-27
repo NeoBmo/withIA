@@ -195,3 +195,138 @@ describe("check-encoding", () => {
     assert.equal(runHook(CHECK_ENCODING, "esto no es JSON").status, ALLOWED);
   });
 });
+
+const CHECK_TESTS = path.join(HOOKS, "check-test-weakening.js");
+
+describe("check-test-weakening", () => {
+  const BASE = [
+    'import assert from "node:assert/strict";',
+    'test("suma", () => {',
+    "  assert.equal(sum(2, 2), 4);",
+    "  assert.equal(sum(-1, 1), 0);",
+    "});",
+    "",
+  ].join("\n");
+
+  // Deja BASE commiteado y aplica el cambio como lo haría Edit.
+  const edit = (oldText, newText, { name = "sum.test.js", previous = BASE } = {}) => {
+    const dir = makeRepo({ branch: "feat/x" });
+    const file = path.join(dir, name);
+    fs.writeFileSync(file, BASE);
+    git(dir, "add", ".");
+    git(dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "base");
+    fs.writeFileSync(file, previous.replace(oldText, newText));
+    return runHook(CHECK_TESTS, {
+      tool_name: "Edit",
+      tool_input: { file_path: file, old_string: oldText, new_string: newText },
+      tool_response: { originalFile: previous },
+    });
+  };
+
+  test("avisa si cambia el valor esperado de una comprobación", () => {
+    const { status, stderr } = edit("sum(2, 2), 4", "sum(2, 2), 5");
+    assert.equal(status, BLOCKED);
+    assert.match(stderr, /assert\.equal\(sum\(2, 2\), 4\)/);
+  });
+
+  test("avisa si se borra una comprobación", () => {
+    assert.equal(edit("  assert.equal(sum(-1, 1), 0);\n", "").status, BLOCKED);
+  });
+
+  test("avisa si se salta un test", () => {
+    const { status, stderr } = edit('test("suma"', 'test.skip("suma"');
+    assert.equal(status, BLOCKED);
+    assert.match(stderr, /salta/);
+  });
+
+  test("deja pasar una comprobación añadida o cambiada de sitio", () => {
+    assert.equal(edit("});", "  assert.equal(sum(1, 1), 2);\n});").status, ALLOWED);
+    const [a, b] = BASE.split("\n").slice(2, 4);
+    assert.equal(edit(`${a}\n${b}`, `${b}\n${a}`).status, ALLOWED);
+  });
+
+  test("no repite el aviso en una edición posterior que no toca comprobaciones", () => {
+    const previous = BASE.replace("sum(2, 2), 4", "sum(2, 2), 5");
+    assert.equal(edit('"suma"', '"suma enteros"', { previous }).status, ALLOWED);
+  });
+
+  test("ignora el código que no es de test", () => {
+    assert.equal(edit("sum(2, 2), 4", "sum(2, 2), 5", { name: "sum.js" }).status, ALLOWED);
+  });
+
+  test("avisa si Write reescribe el archivo sin sus comprobaciones", () => {
+    const dir = makeRepo({ branch: "feat/x" });
+    const file = path.join(dir, "test_sum.py");
+    fs.writeFileSync(file, "def test_sum():\n    assert sum2(2, 2) == 4\n");
+    git(dir, "add", ".");
+    git(dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "base");
+    fs.writeFileSync(file, "def test_sum():\n    pass\n");
+    assert.equal(runHook(CHECK_TESTS, { tool_name: "Write", tool_input: { file_path: file } }).status, BLOCKED);
+  });
+
+  // Commitea `before`, lo sustituye por `after` y pasa el resultado al hook.
+  const change = (name, before, after) => {
+    const dir = makeRepo({ branch: "feat/x" });
+    const file = path.join(dir, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, before);
+    git(dir, "add", ".");
+    git(dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "base");
+    fs.writeFileSync(file, after);
+    const input = { tool_input: { file_path: file }, tool_response: { originalFile: before } };
+    return runHook(CHECK_TESTS, input).status;
+  };
+
+  const weakened = [
+    ["C#", "Proj.Tests/SumTests.cs", "Assert.Equal(4, s);\n", "\n"],
+    ["Java fuera de test/", "src/SumTest.java", "assertEquals(4, s);\n", "\n"],
+    ["Go sin testify", "sum_test.go", 't.Errorf("mal")\n', "\n"],
+    ["Cypress", "sum.cy.ts", 'cy.get("a").should("exist")\n', "\n"],
+    ["skip como opción", "a.test.js", 'test("x", () => {\n', 'test("x", { skip: true }, () => {\n'],
+    ["skipIf", "a.test.js", 'it("x", () => {\n', 'it.skipIf(true)("x", () => {\n'],
+    ["skip encadenado", "a.test.js", 'test("x", () => {\n', 'test.concurrent.skip("x", () => {\n'],
+    ["skip con motivo", "a.test.js", 'test("x", () => {\n', 'test("x", { skip: "luego" }, () => {\n'],
+    ["carpeta Tests", "Tests/Calc.cs", "Assert.Equal(4, s);\n", "\n"],
+    ["XCTest", "SumTests.swift", "XCTAssertEqual(s, 4)\n", "\n"],
+    ["this.skip", "a.test.js", "go();\n", "this.skip();\n"],
+    ["self.skipTest", "test_a.py", "go()\n", "self.skipTest('x')\n"],
+  ];
+  for (const [label, name, before, after] of weakened) {
+    test(`avisa también con ${label}`, () => assert.equal(change(name, before, after), BLOCKED));
+  }
+
+  test("no confunde el título de un test con una comprobación", () => {
+    assert.equal(change("a.test.js", 'it("should add", f);\n', 'it("should add two", f);\n'), ALLOWED);
+  });
+
+  const harmless = [
+    'test("x", { skip: false }, f);',
+    "const page = await db.findMany({ skip: 10, take: 5 });",
+    'const item = { todo: "comprar leche" };',
+    "type Options = { only: string[] };",
+  ];
+  for (const line of harmless) {
+    test(`no confunde con un salto: ${line}`, () => {
+      assert.equal(change("a.test.ts", "go();\n", `go();\n${line}\n`), ALLOWED);
+    });
+  }
+
+  test("no trata como test el código de un repo guardado bajo una carpeta test", () => {
+    const dir = path.join(tempDir(), "test", "app");
+    fs.mkdirSync(dir, { recursive: true });
+    git(dir, "init", "-q", "-b", "feat/x");
+    const file = path.join(dir, "app.js");
+    fs.writeFileSync(file, "assert(x > 0);\n");
+    git(dir, "add", ".");
+    git(dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "base");
+    fs.writeFileSync(file, "assert(x > 1);\n");
+    assert.equal(runHook(CHECK_TESTS, { tool_input: { file_path: file } }).status, ALLOWED);
+  });
+
+  test("deja pasar un test nuevo, sin versión commiteada, y una entrada inesperada", () => {
+    const file = path.join(makeRepo({ branch: "feat/x" }), "nuevo.test.js");
+    fs.writeFileSync(file, BASE);
+    assert.equal(runHook(CHECK_TESTS, { tool_name: "Write", tool_input: { file_path: file } }).status, ALLOWED);
+    assert.equal(runHook(CHECK_TESTS, "esto no es JSON").status, ALLOWED);
+  });
+});

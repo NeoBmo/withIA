@@ -1,6 +1,6 @@
 ---
 name: modern-web
-description: Consulta guías locales de plataforma web. Usar al construir o modernizar interfaz (HTML, CSS, JS de cliente) si puede haber solución nativa: dialog, popover, anchor positioning, container queries, view transitions, :has(), Core Web Vitals. No en backend, tooling ni cambios triviales.
+description: "Consulta guías locales de plataforma web. Usar al construir o modernizar interfaz (HTML, CSS, JS de cliente) si puede haber solución nativa: dialog, popover, anchor positioning, container queries, view transitions, :has(), Core Web Vitals. No en backend, tooling ni cambios triviales."
 ---
 
 # Plataforma web moderna

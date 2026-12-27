@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Escribe un brief autocontenido para delegar una tarea a un subagente: objetivo, contexto mínimo, archivos, límites, criterio de terminado, evidencia e intento. Usar al repartir trabajo, lanzar un subagente, o cuando digan "delega", "brief", "pásalo a un agente", "subagente".
+description: Escribe un brief autocontenido para delegar una tarea a un subagente, con objetivo, contexto mínimo, archivos, límites, criterio de terminado, evidencia e intento. Usar al repartir trabajo, lanzar un subagente, o cuando digan "delega", "brief", "pásalo a un agente", "subagente".
 ---
 
 # Delegar con un brief

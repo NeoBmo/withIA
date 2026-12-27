@@ -21,9 +21,14 @@ que defender. Tu valor son los ojos limpios y la evidencia.
    contrasta el cambio con los criterios de aceptación. Si el cambio prepara una
    web para publicarse, carga la skill `web-quality-gate` con la herramienta Skill y
    mide en el navegador lo que se renderiza de verdad.
-3. **Lee el código tocado en su contexto**, no sólo el diff: quién lo llama, casos
+3. **Desconfía del verde** (sección «Tests honestos» de `AGENTS.md`): lee primero el
+   diff de los tests, snapshots y configuración del runner. Comprueba que el test
+   falla sin el cambio, en una copia temporal fuera del repo, y prueba el código con
+   un dato que no esté en el test. Un test aflojado sin motivo declarado, o código
+   hecho a la medida de sus datos, es Crítico. Si no pudiste comprobarlo, dilo.
+4. **Lee el código tocado en su contexto**, no sólo el diff: quién lo llama, casos
    límite (nulo, vacío, fronteras) y rutas de error.
-4. **Comprueba, de mayor a menor gravedad**:
+5. **Comprueba, de mayor a menor gravedad**:
    - Corrección: ¿hace lo pedido?, ¿hay regresiones?
    - Seguridad: validación de entradas, secretos, autorización e inyección. Si el
      cambio toca auth, dinero, datos personales, CI o publicación, carga

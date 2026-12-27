@@ -1,6 +1,6 @@
 ---
 name: blind-review
-description: Revisa un cambio con contexto limpio y criterio explícito: veredicto APROBADO o CAMBIOS_NECESARIOS, hallazgos con evidencia y sin editar. Usar al cerrar una tarea, revisar un diff, validar una spec, o cuando digan "revisa", "QA", "revisión ciega", "blind review".
+description: Revisa un cambio con contexto limpio y criterio explícito, con veredicto APROBADO o CAMBIOS_NECESARIOS, hallazgos con evidencia y sin editar. Usar al cerrar una tarea, revisar un diff, validar una spec, o cuando digan "revisa", "QA", "revisión ciega", "blind review".
 ---
 
 # Revisión ciega
@@ -35,7 +35,9 @@ resumen y el diff no coinciden, gana el diff.
    - **Alcance**: ¿toca algo que no debía?
    - **Datos y seguridad**: ¿valida en el servidor, respeta permisos, no expone secretos?
    - **UI**: ¿carga, vacío, error, foco, móvil, `prefers-reduced-motion`?
-   - **Pruebas**: ¿hay un caso que falle sin el cambio y pase con él?
+   - **Pruebas**: ¿hay un caso que falle sin el cambio y pase con él? Un test
+     aflojado, saltado o borrado sin motivo declarado, o código hecho a la medida de
+     sus datos, es bloqueante (sección «Tests honestos» de `AGENTS.md`).
    - **Documentación**: ¿lo que cambió está donde alguien lo buscará?
 5. Clasifica cada hallazgo:
    - **Bloqueante**: no se puede cerrar.
