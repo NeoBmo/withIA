@@ -41,9 +41,8 @@ flowchart LR
     A[Entender] --> B[Planificar<br/>si aporta]
     B --> C[Actuar]
     C --> D[Comprobar<br/>con evidencia]
-    D -->|falla| E[Ajustar<br/>máximo 3 intentos]
+    D -->|falla| E[Ajustar<br/>al 3.er fallo<br/>para y me pregunta]
     E --> C
-    E -->|3.er fallo| G[Parar y<br/>preguntarme]
     D -->|pasa| F[Cerrar]
 ```
 
