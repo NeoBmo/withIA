@@ -24,7 +24,8 @@ tomaste y en el detalle que cuidaste sin que nadie lo pidiera.
   calma para leer sin prisa.»
 
 Si no sabes por qué existe el proyecto, pregúntaselo a Luis. Mira antes su página en el
-portafolio: a veces ya lo contó allí.
+portafolio: a veces ya lo contó allí. Lo que falte se marca con `<!-- TODO: ... -->` y no
+con `[?]`, que en un README se publicaría a la vista.
 
 ## Que no hable consigo mismo
 

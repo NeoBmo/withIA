@@ -127,7 +127,8 @@ creatividad va por estas vías.
 ## Banner SVG
 
 Un archivo, `assets/banner.svg` salvo que el repo ya use otra carpeta: **un SVG con dos
-escenas que cambian en loop**. Eso es lo único fijo. El estilo, la fuente, el logo y los
+escenas que cambian en loop** (dos archivos sólo si hace falta uno por tema). Eso es lo
+único fijo. El estilo, la fuente, el logo y los
 colores salen de cada proyecto: uno será pixel art y otro, tinta sobre papel punteado.
 Si dos proyectos acaban con banners parecidos, algo se hizo mal.
 
@@ -144,7 +145,7 @@ persona elija; si ya tiene una imagen, se parte de ella.
   de esta skill, las une sin dependencias:
 
   ```bash
-  node banner-loop.mjs --a escena-1.webp --b escena-2.png --size 1280x549 --title "Mi proyecto" --out assets/banner.svg
+  node <carpeta-de-la-skill>/banner-loop.mjs --a escena-1.webp --b escena-2.png --size 1280x549 --title "Mi proyecto" --out assets/banner.svg
   ```
 
   Las dos necesitan el mismo encuadre: si algo se mueve, el cambio parece un salto y no
@@ -228,7 +229,7 @@ impide `CON CARÁCTER`: dilo en el informe.
 | **Primera impresión** | Empieza por instalación, badges o un título sin más | Dice qué es, pero sin prueba visual o sin gancho | Identidad, gancho y prueba visual en la primera pantalla |
 | **Identidad** | Podría ser de cualquier repo | Algún rasgo propio, como un logo o un color | Colores, tono y recursos salen del proyecto y se reconocen |
 | **Voz** | Frases vacías o de plantilla, o sólo la entiende quien hizo el proyecto | Correcta pero neutra, o no dice por qué existe | Se oye a alguien concreto que le explica a otra persona qué es y por qué lo hizo |
-| **Capas** | Muro de texto o todo al mismo nivel | Orden razonable, pero el detalle tapa lo esencial | Lo esencial primero; el detalle plegado o enlazado |
+| **Capas** | Muro de texto o todo al mismo nivel | Orden razonable, pero el detalle tapa lo esencial o no se encuentra cómo probarlo | Lo esencial primero, con los pasos para probarlo a mano; el detalle plegado o enlazado |
 | **Veracidad** | Afirma algo que el repo contradice o no sostiene, incluido un listado (estructura, comandos, funciones) que se presenta como completo y omite partes clave | Sin falsedades, pero con datos clave ausentes y sin `TODO` | Todo se sostiene en el repo, y lo que falta está marcado |
 | **Render** | Roto en algún tema, imágenes caídas o scroll horizontal en móvil | Se ve bien, con algún detalle: contraste en oscuro, `alt` vacío | Correcto en claro, oscuro y móvil, con `alt` útiles |
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Una biblioteca-aula llena de robots, cada uno con el logo de una IA. Al frente, un profesor de camisa blanca sostiene un sello rojo junto a una pizarra que dice anti-slop code. La escena cambia de ilustración a pixel art y vuelve." width="100%">
+  <img src="assets/banner.svg" alt="Una biblioteca-aula llena de robots que representan distintas IA. Al frente, un profesor de camisa blanca sostiene un sello rojo junto a una pizarra que dice anti-slop code. La escena cambia de ilustración a pixel art y vuelve." width="100%">
 </p>
 
 # withIA
@@ -17,8 +17,8 @@ Trabajo solo, de la idea a la revisión, y en ese trabajo la IA es amigo, maestr
 compañero. Pero tiene dos costumbres malas: da por terminado lo que nunca comprobó y
 tiende a darte la razón.
 
-Yo no quiero un «sí» cómodo. Quiero ver lo malo, lo mejorable y lo que está mal, antes
-de que lo descubra otra persona. Por eso esto no es *vibe coding*: es delegar con método.
+Yo no quiero un «sí» cómodo. Quiero ver lo malo, lo mejorable y lo que está mal. Por
+eso esto no es *vibe coding*: es delegar con método.
 
 ## Cómo se ve en la práctica
 
@@ -47,6 +47,12 @@ flowchart LR
     D -->|pasa| F[Cerrar]
 ```
 
+Nadie juzga su propio trabajo. Yo decido lo crucial. La sesión principal del agente
+coordina: afina el pedido, fija qué significa terminado y reparte. Un
+[implementador](agents/implementer.md) hace una tarea acotada, un
+[revisor](agents/reviewer.md) juzga un cambio que no escribió y un
+[escritor](agents/writer.md) documenta lo que existe.
+
 Cuatro ideas lo sostienen, y cada una responde a un problema:
 
 - **La persona decide.** El agente ejecuta y comprueba, pero su «aprobado» no es un
@@ -68,15 +74,25 @@ agente. Si una palabra no te suena, está en el [glosario](glossary.md).
 | Usas ChatGPT u otro chat y no quieres instalar nada | [Un texto para copiar y pegar](copy-this-system.md#a-empieza-hoy-sin-instalar-nada) |
 | Usas Claude Code | [El prompt que lo instala paso a paso](copy-this-system.md#b-instalar-en-claude-code) |
 | Usas OpenCode, Codex u otro agente | [Otros agentes](adapters/other-agents.md) |
+| Ya lo usas y cambiaste de computador | [Restaurarlo](copy-this-system.md#c-restaurar-en-otro-computador-mío): también es mi copia de seguridad |
 | Eres nuevo en todo esto | [El glosario](glossary.md), en palabras llanas |
 
 Para instalarlo necesitas [Git](https://git-scm.com/downloads),
-[Node.js](https://nodejs.org/en/download) y un agente. Ninguno es el principal.
+[Node.js](https://nodejs.org/en/download) y un agente. Claude Code es de pago. OpenCode
+se puede usar con modelos gratuitos, pero tiene
+[menos barreras](adapters/other-agents.md#opencode). Codex y los demás no los he probado.
+
+El primer paso es el mismo para todos:
+
+```bash
+git clone https://github.com/NeoBmo/withIA
+```
 
 > [!CAUTION]
-> Instalarlo cambia la configuración global de tu agente: qué puede hacer solo y qué
-> tiene prohibido. Haz una copia antes; el prompt de Claude Code la hace por ti.
-> También puedes [volver atrás](adapters/README.md#desinstalar-o-volver-atrás).
+> Instalarlo cambia la configuración global de tu agente, y algunos comandos
+> sobrescriben lo que ya tengas. Haz una copia antes. En Claude Code, el prompt la hace
+> por ti y está escrito cómo
+> [volver atrás](adapters/README.md#desinstalar-o-volver-atrás).
 
 ## En qué va
 
@@ -100,7 +116,7 @@ les funciona. Si ves algo mal o tienes una forma mejor, [cuéntamelo](CONTRIBUTI
 | Carpeta o archivo | Contenido |
 |---|---|
 | [core/](core/AGENTS.md) | El método y una plantilla para tu perfil |
-| [agents/](agents/implementer.md) | Los tres papeles: `implementer` hace una tarea acotada, `reviewer` juzga un cambio que no escribió y `writer` documenta lo que existe |
+| [agents/](agents/implementer.md) | `implementer`, `reviewer` y `writer` |
 | [skills/](skills.md) | Instrucciones que el agente carga cuando hacen falta, con su catálogo |
 | [adapters/](adapters/README.md) | Instalación y barreras para cada herramienta |
 | [rules/](rules/frontend.md), [templates/](templates/verify/SKILL.md) | Reglas de interfaz y plantilla de verificación por proyecto |
@@ -121,11 +137,12 @@ Chromium.
 | `node --test scripts/test-hook.test.js` | Prueba las barreras de Claude Code en repos temporales |
 | `node scripts/measure-tokens.js` | Mide el consumo de tokens en tus transcripciones locales de Claude Code ([tokens.md](tokens.md)) |
 | `node skills/slow-network-check/slow-network.mjs https://ejemplo.com/ --out ./slow-network-out` | Mide qué se ve y cuándo con red móvil lenta ([su skill](skills/slow-network-check/SKILL.md)) |
+| `node skills/readme-craft/banner-loop.mjs --a assets/banner.webp --b assets/banner-pixel.png --size 1280x549 --title "withIA" --pixelated --out assets/banner.svg` | Vuelve a montar el banner ([su skill](skills/readme-craft/SKILL.md)) |
 
 </details>
 
 <details>
-<summary><b>Lo nuestro y lo de otros</b></summary>
+<summary><b>Lo mío y lo de otros</b></summary>
 
 Nada nace de cero. El bucle y los papeles son conocimiento común, y varias ideas
 coinciden con [Superpowers](https://github.com/obra/superpowers) o con las guías de
@@ -133,7 +150,7 @@ Anthropic. Lo más propio es la admisión de herramientas con caducidad, separar
 proceso del perfil personal y llevar un registro público de lo no probado.
 
 Las herramientas de terceros están en [tools.md](tools.md) y [skills.md](skills.md), con
-autor y enlace. Recomendamos sólo las [admitidas](tools.md#admitidas).
+autor y enlace. Recomiendo sólo las [admitidas](tools.md#admitidas).
 
 </details>
 
@@ -148,4 +165,4 @@ with hard guardrails, one global setup. The content is in Spanish. Start with
 
 ---
 
-[MIT](LICENSE); las herramientas de terceros que enlazamos conservan su licencia. Hecho por Luis Rodríguez · [neobmo.github.io](https://neobmo.github.io)
+[MIT](LICENSE); las herramientas de terceros enlazadas conservan su licencia, y los logos del banner son de sus dueños. Hecho por Luis Rodríguez · [neobmo.github.io](https://neobmo.github.io)

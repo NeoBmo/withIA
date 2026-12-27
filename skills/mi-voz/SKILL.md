@@ -27,7 +27,7 @@ Si hay dos modos posibles y la diferencia cambia el resultado, pregunta una sola
 
 Fija en 2-3 líneas, para que él pueda corregir:
 
-1. **Registro**: blog (reflexión, historia, curiosidad o enseñanza) o proyecto (por qué, para qué, cómo, en qué va, «Sobre mí», descripción corta) o README.
+1. **Registro**: blog (reflexión, historia, curiosidad o enseñanza) o proyecto (por qué, para qué, cómo, en qué va, «Sobre mí», descripción corta); o README.
 2. **Lector y propósito**: para quién es y qué debe llevarse.
 3. **Extensión**: la que el tema pida; si no hay límite, propón una y justifícala en una línea.
 4. **Lo que no se puede tocar**: ideas, datos, anécdotas y expresiones que él ya dio.
