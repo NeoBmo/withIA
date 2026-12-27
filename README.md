@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="withIA: un pequeño agente de piel terracota aprieta con una llave inglesa un tornillo de una ventana de terminal." width="100%">
+  <img src="assets/banner.webp" alt="Biblioteca-aula cálida: un profesor de camisa blanca sostiene un sello rojo frente a una pizarra que dice anti-slop code, rodeado de robots que representan familias de IA. Al frente, el cartel withIA: HUMAN CRITERION · OPEN & FREE AI." width="100%">
 </p>
 
 # withIA
@@ -149,7 +149,7 @@ Chrome o Chromium:
 | [skills/](skills.md) | Skills propias, con su catálogo |
 | [rules/](rules/frontend.md), [templates/](templates/verify/SKILL.md) | Reglas de interfaz y plantilla de verificación por proyecto |
 | [scripts/](scripts/) | `measure-tokens.js` y los tests de los hooks |
-| [assets/](assets/banner.svg) | El banner |
+| [assets/](assets/banner.webp) | El banner |
 | Raíz | [copy-this-system.md](copy-this-system.md), [glossary.md](glossary.md), [tools.md](tools.md), [tokens.md](tokens.md), [CONTRIBUTING.md](CONTRIBUTING.md) y [LICENSE](LICENSE) |
 
 </details>
