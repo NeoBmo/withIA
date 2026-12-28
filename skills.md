@@ -57,13 +57,13 @@ la menos probada por otras personas.
 | [discover](skills/discover/SKILL.md) | Prepara un repo nuevo y crea su documento de instrucciones | 0 | 395 | Medio | Vigilar |
 | [web-quality-gate](skills/web-quality-gate/SKILL.md) | Comprueba una web antes de publicarla: accesibilidad, rendimiento, SEO, seguridad, cookies y legal | 0 | 328 | Sin datos | Vigilar |
 | [hardening-server-writes](skills/hardening-server-writes/SKILL.md) | Protege una escritura de servidor contra carreras, reintentos y clientes que mienten | 0 | 386 | Sin datos | Vigilar |
-| [readme-craft](skills/readme-craft/SKILL.md) | Escribe o audita un README con identidad propia, rúbrica sobre 12 y banner SVG | 0 | ≈360 | Sin datos | Vigilar |
+| [readme-craft](skills/readme-craft/SKILL.md) | Escribe o audita un README con identidad propia, rúbrica sobre 12 y banner SVG de dos escenas en loop | 0 | ≈360 | Sin datos | Vigilar |
 | [astro-pages-seo](skills/astro-pages-seo/SKILL.md) | SEO técnico y vistas previas al compartir en un sitio Astro sobre GitHub Pages | 0 | ≈365 | Sin datos | Vigilar |
 | [slow-network-check](skills/slow-network-check/SKILL.md) | Mide qué se ve y cuándo con red móvil lenta, con capturas y un script sin dependencias | 0 | ≈340 | Sin datos | Vigilar |
 | [council](skills/council/SKILL.md) | Consejo de cinco lentes, revisión cruzada anónima y veredicto para una decisión cara o difícil de revertir | 0 | 231 | Sin datos | Vigilar |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Revisa lo legal de una web o app con normas verificadas de Colombia, la UE y EE. UU., y licencias; nunca concluye «cumple» | 0 | 279 | Sin datos | Vigilar |
 | [modern-web](skills/modern-web/SKILL.md) | Busca en local, en las guías de Google Chrome, si la plataforma web ya resuelve lo que vas a construir | 0 | 286 | Sin datos | Vigilar |
-| [mi-voz](skills/mi-voz/SKILL.md) | Escribe, reescribe y corrige prosa personal (blog y proyectos) con una voz propia | 0 | ≈500 | Sin datos | Vigilar |
+| [mi-voz](skills/mi-voz/SKILL.md) | Escribe, reescribe y corrige prosa personal (blog, proyectos y README) con una voz propia | 0 | ≈540 | Sin datos | Vigilar |
 | [context-ledger](skills/context-ledger/SKILL.md) | Mantiene el contexto vivo: estado, decisiones, hilos y siguiente tarea | 0 | ≈275 | Sin datos | Vigilar |
 | [delegate](skills/delegate/SKILL.md) | Escribe un brief autocontenido para delegar a un subagente | 0 | ≈278 | Sin datos | Vigilar |
 | [blind-review](skills/blind-review/SKILL.md) | Revisa con contexto limpio y devuelve aprobado o cambios necesarios | 0 | ≈265 | Sin datos | Vigilar |
@@ -83,7 +83,7 @@ la segunda tiene una prueba propia en
 
 `readme-craft`, `astro-pages-seo`, `slow-network-check` y `mi-voz` entraron después
 de la medición: sus bytes salen de su frontmatter, y no están en los totales de esta
-página. `slow-network-check` es la única skill con un script propio.
+página. `slow-network-check` y `readme-craft` llevan un script propio, sin dependencias.
 `astro-pages-seo` es una receta para un solo stack: los criterios de SEO siguen en
 `web-quality-gate`.
 
