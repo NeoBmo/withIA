@@ -9,8 +9,10 @@ comprobación, no.
 Esta página dice qué adopté, qué dejé fuera y qué sirve si usas otra IA. El detalle vive
 en los archivos enlazados.
 
-A 2026-12-29 las reglas están en uso, pero **ningún proyecto tiene todavía el juego
-completo de comprobaciones** y no he medido si mejoran el resultado.
+A 2026-12-29 este repo es el primero con sus comprobaciones: [check.sh](scripts/check.sh),
+un [CI](.github/workflows/ci.yml) que lo ejecuta y [REVIEW.md](REVIEW.md). No lleva skill
+`verify` porque no hay app que arrancar. **Ningún proyecto con app las tiene todavía** y
+no he medido si mejoran el resultado.
 
 ## Para cualquier agente
 
