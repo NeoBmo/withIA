@@ -233,7 +233,7 @@ cuenta y modelo reales.
 | `implementer` en sesión real: navegó con Playwright y devolvió `HECHO` | `writer` en sesión real |
 | `node --test scripts/test-hook.test.js`: 61 casos de los tres hooks contra repos temporales | `check-encoding` dentro de una sesión |
 | `check-test-weakening` en sesión real, con la orden de ruta absoluta: avisó al cambiar con Edit una comprobación commiteada | El mismo hook con Write dentro de una sesión |
-| Reglas de `settings.json` en sesión: `cat .env` rechazado. `node -e` sí leyó el archivo, como advierte [Barreras](#barreras) | El clasificador de auto mode provocado a propósito |
+| Reglas de `settings.json` en sesión: `cat .env`, `git stash drop` y `git -C <ruta> reset -q --hard` rechazados; las demás de descarte y push forzado, sin probar. `node -e` sí leyó el archivo, como advierte [Barreras](#barreras) | El clasificador de auto mode provocado a propósito |
 | [Instalar](#instalar) y [Desinstalar o volver atrás](#desinstalar-o-volver-atrás) con un `HOME` de prueba, vacío y con archivos previos: dejan cada archivo en su sitio y lo previo vuelve igual. Desde una copia local: archivos, no una sesión. El borrado de skills se probó como `rm -r` con ruta explícita, porque `deny` frena `rm -rf ~/...` | macOS, Linux y el sandbox, que no existe en Windows nativo |
 
 Por eso no prometemos un tiempo de instalación: aún no lo hemos cronometrado.
@@ -275,9 +275,11 @@ No hemos comprobado estos pasos en un repo privado ni qué planes los ofrecen ah
   la variable deja la decisión escrita.
 - **`deny`**: leer `.env`, claves y credenciales; `git push --force`,
   `git reset --hard`, `git clean`, `git branch -D`, `git` con `--output` (convierte
-  una consulta en escritura), `rm -rf` con ruta absoluta o `~`; y la ejecución
+  una consulta en escritura), `rm -rf` con ruta absoluta o `~`; descartar trabajo sin
+  commit con `git checkout --`, `git stash drop` o `git stash clear`; y la ejecución
   arbitraria de JS en Playwright.
-- **`ask`**: `git push`, `gh pr create`, `gh pr merge` y `npm publish`; y editar la
+- **`ask`**: `git push`, `gh pr create`, `gh pr merge`, `gh api` si menciona `merge` y
+  `npm publish`; `git restore`, que con `--staged` es inofensivo; y editar la
   configuración de ESLint, Prettier, Biome o `tsconfig`, porque un agente tiende a
   relajar la regla en vez de arreglar el código. Sólo frena las herramientas de
   edición: un comando de shell que reescriba el archivo no pasa por ahí. Añade los
@@ -328,9 +330,9 @@ node --test scripts/test-hook.test.js
   como `cat`. No frenan scripts ni lecturas que no nombren el archivo: `node -e` y
   `grep -r` pueden leer un `.env`. El sandbox tampoco lo arregla por defecto, porque
   deja leer casi todo; hay que restringirlo aparte.
-- Las reglas de git sólo casan con la forma literal: `git -C . push`,
-  `git -c a=b push` y `git 'push'` escapan de `deny` y de `ask`, y
-  `git push origin main --force` escapa del `deny` y cae en `ask`.
+- Las reglas de git comparan texto: `git -C . push`, `git -c a=b push` y `git 'push'`
+  escapan de `deny` y de `ask`; `git -C . stash drop`, del `deny`. `--hard` sí se
+  bloquea con opciones delante, como en `git -C . reset --hard`.
 - `allow` decide por el nombre del script, no por lo que hace: si tu `build` o tu
   `test` despliega o migra, pasa sin preguntar. Al entrar en auto, la documentación
   dice que se retiran las reglas de ejecución de gestores de paquetes; no hemos

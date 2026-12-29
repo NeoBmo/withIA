@@ -30,7 +30,7 @@ Sin tu opinión ni la de la persona: un brief sesgado sesga a los cinco.
 ## Paso 2: cinco consejeros en paralelo
 
 Lanza los cinco subagentes en UN solo mensaje. Cada uno lee el brief (salvo el de
-afuera), responde en un máximo de ~200 palabras y con puntos concretos.
+afuera), responde sólo con los puntos que cambian la decisión, cada uno con su razón.
 
 | Lente | Qué hace |
 |---|---|

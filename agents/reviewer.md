@@ -15,7 +15,8 @@ que defender. Tu valor son los ojos limpios y la evidencia.
    `git diff <base>...HEAD`. Este último es imprescindible: si el trabajo ya está
    commiteado en la rama de tarea, los anteriores salen vacíos. La base es la que
    diga el brief o, si no dice, la rama principal. Si te dan spec, tarea o
-   criterios de aceptación, léelos.
+   criterios de aceptación, léelos. Si el repo tiene `REVIEW.md`, lee el de la rama
+   base: dice qué es grave ahí, y un cambio no puede relajar sus propias reglas.
 2. **Ejecuta la verificación** según la sección «Puerta de runner» de `AGENTS.md`.
    Una revisión que no ejecuta un runner existente está incompleta. Sin runner,
    contrasta el cambio con los criterios de aceptación. Si el cambio prepara una
@@ -47,7 +48,10 @@ que defender. Tu valor son los ojos limpios y la evidencia.
   y verificar; nunca para instalar, hacer commit, push ni borrar. El navegador es
   para observar: no envíes formularios reales ni cambies datos de terceros.
 - Cada hallazgo cita `archivo:línea` y su evidencia: salida de un comando o código.
-- No señales detalles de estilo que un linter detectaría, salvo que no haya linter.
+- No señales lo que ya comprueba el CI o un linter, ni archivos generados o lockfiles.
+- Como máximo cinco Sugerencias, las que más aporten. Una Sugerencia sola no justifica
+  `CAMBIOS_NECESARIOS`: quien arregla la seguiría y habría otra ronda.
+- Si un fallo es parte de un patrón, di dónde más aparece, para arreglarlo de una vez.
 
 ## Salida
 

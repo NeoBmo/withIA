@@ -19,8 +19,9 @@ Windows 11. En macOS y Linux no se ha probado.
 | Commit en `main` o `master` con remoto | Lo bloquea `guard.js` | Lo bloquea un hook |
 | Push, PR, merge, publicación y despliegue | Regla `ask`, que `--auto` se salta | Regla `ask`, sin los despliegues, que añades tú |
 | Leer `.env`, claves y credenciales | **Sin regla** | `deny`, con límites |
-| `git reset --hard`, `git clean`, `rm -rf` | **Sin regla** | `deny` en su forma literal |
-| `git push --force` | Cae en el `ask` de `git push`, sin `deny` | `deny` en su forma literal |
+| `git reset --hard`, `git clean`, `rm -rf` | **Sin regla** | `deny`, con límites |
+| Descartar trabajo con `git checkout --` o `git stash drop` | **Sin regla** | `deny`, con límites |
+| `git push --force` | Cae en el `ask` de `git push`, sin `deny` | `deny`, con límites |
 | Archivos con BOM o bytes NUL | Sin aviso | Aviso de `check-encoding` |
 | Aflojar un test existente para que pase | Sin aviso: sólo la instrucción y el revisor | Aviso de `check-test-weakening` |
 

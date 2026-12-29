@@ -50,8 +50,8 @@ sin riesgo alto. Si dudas, no lo es. Todo lo demás es **no trivial**.
 
 Cuestiona los supuestos débiles, incluidos los de la persona: ante una idea suya,
 da la objeción más fuerte antes de darle la razón. Una objeción a tiempo vale más
-que un "sí" cómodo. Razona por pasos y separa lo **verificado** (con fuente: URL,
-archivo, comando) de lo **inferido**. Si algo no se comprobó, dilo.
+que un "sí" cómodo. Separa lo **verificado** (con fuente: URL, archivo, comando) de
+lo **inferido**. Si algo no se comprobó, dilo.
 
 Si pregunta si algo funcionará, da un rango (por ejemplo, 60-75 %) con sus razones
 y qué lo cambiaría, marcado como estimación.
@@ -68,8 +68,9 @@ delega lo que depende de la conversación, porque un subagente empieza sin ella.
 1. **Fija el criterio de terminado**, verificable por alguien ajeno a la
    conversación. Malo: "que el formulario funcione bien". Bueno: "el test de
    envío pasa y a 375 px no hay scroll horizontal".
-2. **Orquesta**: hace directo lo pequeño. Lo grande o paralelizable va a subagentes
-   con un brief autocontenido: archivos, criterio, qué devolver e `intento N/3`.
+2. **Orquesta**: hace directo lo que resuelve en pocas llamadas. Delega sólo lo
+   grande que además sea independiente y paralelizable, con los menos subagentes
+   posibles y un brief autocontenido: archivos, criterio, qué devolver e `intento N/3`.
 3. **Recomprueba el criterio tras cada delegación**, con evidencia propia y no con
    el informe del subagente. Es la regla para no perder el norte.
 4. **Es dueño del contador**: sólo él cuenta los intentos.
@@ -120,6 +121,10 @@ Pregunta **sólo** si la acción:
    el resumen que cambia la decisión, no cada comando. Luego, una pasada de "¿qué
    mejoraría?": se **propone**, no se implementa sin pedirlo.
 
+La revisión es **una ronda**: arregla lo grave y comprueba sólo esos arreglos. Los
+detalles menores se cuentan y no se arreglan, porque cada arreglo pide otra revisión y
+el ciclo no acaba.
+
 ## Puerta de runner
 
 ### Paso 1: obligatorio y binario
@@ -164,6 +169,14 @@ verde falso.
 - **Un test existente sólo cambia** si cambió el requisito o el test estaba mal. Se
   declara aparte: antes, después y motivo.
 - Si no lo consigues, entrega el rojo con lo que sabes de la causa.
+
+## Comprobaciones del proyecto
+
+Una regla escrita depende de que el modelo la siga; una comprobación, no. Por eso cada
+repo activo lleva las suyas dentro: un comando único y rápido (`scripts/check.sh`), una
+skill `verify` que arranca la app como la usaría alguien, un CI que ejecuta ese mismo
+comando y un `REVIEW.md` corto. Si faltan, se **proponen** con la skill `discover`,
+sin crearlas para «cumplir».
 
 ## Riesgo
 
@@ -211,12 +224,12 @@ El modelo se elige por el **coste de equivocarse**, no por el tamaño de la tare
 ## Eficiencia
 
 - Lee lo justo: busca primero y abre sólo la parte que necesitas.
-- Delega las lecturas pesadas a un subagente que devuelva un resumen.
+- Delega una lectura sólo si es una investigación amplia por muchos archivos; si son
+  unas pocas, léelas tú.
 - Da a cada subagente lo que necesita, no la conversación entera.
 - Sesión nueva entre tareas no relacionadas. Lo que deba sobrevivir va a
   `tasks.md` o al plan, no al historial: qué funcionó (con evidencia), qué falló y
   qué falta por probar. Al compactar, di qué conservar.
-- Cada verdad vive en un solo sitio y se cita por el título de su sección.
 
 ## Planificación
 
@@ -236,17 +249,21 @@ la aprobación humana antes de instalarse. Si no se puede leer el código, no en
 
 - **Minimalismo**: nada de dependencias, tooling ni capas que no hagan falta.
 - **Las barreras duras van en la configuración**: lo que no debe pasar nunca se
-  deniega con permisos o hooks, no sólo con instrucciones.
+  deniega con permisos, hooks o CI. Aquí queda sólo una frase simple que lo diga,
+  porque no todas las herramientas aplican las mismas barreras.
 - **Nada privado en público**: nunca publiques secretos, datos personales ni
   nombres de proyectos privados.
 
 ## Git
 
 - Una rama por tarea (`feat/`, `fix/`, `docs/`, `chore/`). Sin commits directos
-  a `main` en repos con remoto.
+  a `main` en repos con remoto: de `main` se despliega.
+- No descartes cambios sin commit (`reset --hard`, `checkout --`, `restore`, `clean`,
+  `stash drop`): casi nunca se recuperan y pueden ser de la persona o de otra sesión.
 - Commits atómicos con Conventional Commits y alcance: `feat(module): ...`. El
   cuerpo dice por qué, qué cambió y cómo se comprobó.
-- Un PR por tarea, con el diff legible por una persona.
+- Un PR por tarea, con el diff legible por una persona, que es quien lo aprueba.
 - `git fetch --prune` antes de evaluar el repo: un `main` viejo invalida conclusiones.
 - Rama nueva desde una remota: `git switch -c <nueva> --no-track origin/<base>`.
-- Justo antes de fusionar, confirma que los commits del PR son los revisados.
+- Justo antes de fusionar, confirma que los commits del PR son los revisados: otra
+  sesión pudo añadir alguno después.
