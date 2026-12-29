@@ -15,8 +15,8 @@ Puedes escribir en español o en inglés. Cuenta qué esperabas, qué pasó y en
 sistema y agente: lo concreto se puede comprobar.
 
 **Un PR es bienvenido** en cambios pequeños, con un tema por PR. Para algo grande,
-abre antes una issue. Contenido en español, nombres de archivo en inglés y nada de
-datos privados.
+abre antes una issue. Antes de enviarlo, `bash scripts/check.sh` debe pasar. Contenido
+en español, nombres de archivo en inglés y nada de datos privados.
 
 Dos límites, para no prometer de más: esto es para quien trabaja solo, así que no
 buscamos añadir una capa de equipo, aunque el fork queda abierto para eso. Y lo

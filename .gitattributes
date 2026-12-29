@@ -1,0 +1,2 @@
+# bash no ejecuta un script con finales CRLF, y en Windows git los pondría al clonar.
+*.sh text eol=lf

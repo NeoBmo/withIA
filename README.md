@@ -120,20 +120,21 @@ les funciona. Si ves algo mal o tienes una forma mejor, [cuéntamelo](CONTRIBUTI
 | [skills/](skills.md) | Instrucciones que el agente carga cuando hacen falta, con su catálogo |
 | [adapters/](adapters/README.md) | Instalación y barreras para cada herramienta |
 | [rules/](rules/frontend.md), [templates/](templates/verify/SKILL.md) | Reglas de interfaz y plantilla de verificación por proyecto |
-| [scripts/](scripts/) | La medición de tokens y los tests de las barreras |
+| [scripts/](scripts/) | La comprobación del repo, la medición de tokens y los tests de las barreras |
 | [assets/](assets/) | El banner: la ilustración la hice con Nano Banana, y [readme-craft](skills/readme-craft/SKILL.md) cuenta cómo se anima |
-| Raíz | [copy-this-system.md](copy-this-system.md), [practices.md](practices.md), [glossary.md](glossary.md), [tools.md](tools.md), [tokens.md](tokens.md), [CONTRIBUTING.md](CONTRIBUTING.md) y [LICENSE](LICENSE) |
+| Raíz | [copy-this-system.md](copy-this-system.md), [practices.md](practices.md), [glossary.md](glossary.md), [tools.md](tools.md), [tokens.md](tokens.md), [CONTRIBUTING.md](CONTRIBUTING.md), [REVIEW.md](REVIEW.md) y [LICENSE](LICENSE) |
 
 </details>
 
 <details>
 <summary><b>Comandos</b></summary>
 
-Ninguno instala dependencias. Basta Node.js; el tercero necesita además Chrome o
-Chromium.
+Ninguno instala dependencias. Basta Node.js, con Bash para el primero;
+`slow-network.mjs` necesita además Chrome o Chromium.
 
 | Comando | Qué hace |
 |---|---|
+| `bash scripts/check.sh` | Comprueba el repo entero: enlaces, skills, JSON, scripts y tests. Es lo mismo que ejecuta el CI |
 | `node --test scripts/test-hook.test.js` | Prueba las barreras de Claude Code en repos temporales |
 | `node scripts/measure-tokens.js` | Mide el consumo de tokens en tus transcripciones locales de Claude Code ([tokens.md](tokens.md)) |
 | `node skills/slow-network-check/slow-network.mjs https://ejemplo.com/ --out ./slow-network-out` | Mide qué se ve y cuándo con red móvil lenta ([su skill](skills/slow-network-check/SKILL.md)) |
