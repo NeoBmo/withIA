@@ -122,7 +122,7 @@ les funciona. Si ves algo mal o tienes una forma mejor, [cuéntamelo](CONTRIBUTI
 | [rules/](rules/frontend.md), [templates/](templates/verify/SKILL.md) | Reglas de interfaz y plantilla de verificación por proyecto |
 | [scripts/](scripts/) | La medición de tokens y los tests de las barreras |
 | [assets/](assets/) | El banner: la ilustración la hice con Nano Banana, y [readme-craft](skills/readme-craft/SKILL.md) cuenta cómo se anima |
-| Raíz | [copy-this-system.md](copy-this-system.md), [glossary.md](glossary.md), [tools.md](tools.md), [tokens.md](tokens.md), [CONTRIBUTING.md](CONTRIBUTING.md) y [LICENSE](LICENSE) |
+| Raíz | [copy-this-system.md](copy-this-system.md), [practices.md](practices.md), [glossary.md](glossary.md), [tools.md](tools.md), [tokens.md](tokens.md), [CONTRIBUTING.md](CONTRIBUTING.md) y [LICENSE](LICENSE) |
 
 </details>
 
@@ -146,8 +146,9 @@ Chromium.
 
 Nada nace de cero. El bucle y los papeles son conocimiento común, y varias ideas
 coinciden con [Superpowers](https://github.com/obra/superpowers) o con las guías de
-Anthropic. Lo más propio es la admisión de herramientas con caducidad, separar el
-proceso del perfil personal y llevar un registro público de lo no probado.
+Anthropic: en [practices.md](practices.md) cuento qué tomé de uno de sus artículos y qué
+no. Lo más propio es la admisión de herramientas con caducidad, separar el proceso del
+perfil personal y llevar un registro público de lo no probado.
 
 Las herramientas de terceros están en [tools.md](tools.md) y [skills.md](skills.md), con
 autor y enlace. Recomiendo sólo las [admitidas](tools.md#admitidas).

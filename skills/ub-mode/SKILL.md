@@ -143,8 +143,8 @@ Every time you are asked to make a change follow:
 
 ## Guard the Context Window
 
-* Keep the main thread small.
-* Send the bulk elsewhere, and keep the summary.
+* Keep the main thread small: read only the parts you need.
+* Send work elsewhere only when it is large and independent, and keep the summary.
 
 ## Worktree Cleanup
 

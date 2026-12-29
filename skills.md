@@ -54,7 +54,7 @@ la menos probada por otras personas.
 |---|---|---|---|---|---|
 | [vet](skills/vet/SKILL.md) | Evalúa una herramienta externa antes de instalarla y anota el veredicto | 4 (3) | 379 | Alto | Mantener |
 | [sdd](skills/sdd/SKILL.md) | Decide cuánta planificación pide una tarea y escribe spec, plan y tareas | 2 (2) | 433 | Alto | Mantener |
-| [discover](skills/discover/SKILL.md) | Prepara un repo nuevo y crea su documento de instrucciones | 0 | 395 | Medio | Vigilar |
+| [discover](skills/discover/SKILL.md) | Prepara un repo nuevo: crea su documento de instrucciones y propone las comprobaciones que falten | 0 | 395 | Medio | Vigilar |
 | [web-quality-gate](skills/web-quality-gate/SKILL.md) | Comprueba una web antes de publicarla: accesibilidad, rendimiento, SEO, seguridad, cookies y legal | 0 | 328 | Sin datos | Vigilar |
 | [hardening-server-writes](skills/hardening-server-writes/SKILL.md) | Protege una escritura de servidor contra carreras, reintentos y clientes que mienten | 0 | 386 | Sin datos | Vigilar |
 | [readme-craft](skills/readme-craft/SKILL.md) | Escribe o audita un README con identidad propia, rúbrica sobre 12 y banner SVG de dos escenas en loop | 0 | ≈360 | Sin datos | Vigilar |

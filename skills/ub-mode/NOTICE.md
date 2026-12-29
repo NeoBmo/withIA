@@ -15,6 +15,7 @@
 3. «Commit and Push» pasa a «Commit and Push When Authorized»: commits pequeños y
    ordenados, con el porqué y la prueba; el push sólo con autorización de la
    persona. En este repo no se hace push.
+4. «Guard the Context Window» pide delegar sólo lo grande e independiente.
 
 ## Lo que no se instala
 

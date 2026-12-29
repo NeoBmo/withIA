@@ -10,7 +10,7 @@
 | Coordinador | sesión principal | Opus, esfuerzo alto |
 | Explorar / borrador de plan | agentes nativos `Explore`, `Plan` | los suyos |
 | Implementar una tarea delegada | `implementer` | Sonnet; Opus si el riesgo es alto |
-| Revisar | `reviewer` | Sonnet; Opus en auth, dinero y migraciones |
+| Revisar | `reviewer` | Sonnet; Opus si el riesgo es alto |
 | Documentar | `writer` | Sonnet |
 | Peces dorados, lente «de afuera» de `council` | `goldfish` de OpenCode, si está instalado | Uno gratuito de otra familia |
 
@@ -19,8 +19,8 @@
 Tarda minutos: lánzalo en segundo plano. Si falla, usa un subagente de Claude y dilo.
 
 El modelo se cambia en cada llamada a un subagente. Pide Opus al lanzar
-`reviewer` en auth, dinero o migraciones, y al lanzar `implementer` si el riesgo
-es alto: sin eso se quedan en Sonnet.
+`reviewer` o `implementer` si el riesgo es alto (sección «Riesgo» de `AGENTS.md`):
+sin eso se quedan en Sonnet.
 
 ## Barreras
 

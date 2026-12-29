@@ -21,6 +21,7 @@ quien lo hizo. El revisor no edita: devuelve un veredicto y evidencia.
 - El diff o los archivos cambiados.
 - La evidencia del implementador: tests, comandos, capturas.
 - El `tasks.md`, si existe.
+- El `REVIEW.md` de la rama base, si existe: dice qué es grave en ese repo.
 
 No leas primero el resumen del implementador. Lee la spec, luego el diff. Si el
 resumen y el diff no coinciden, gana el diff.
@@ -42,7 +43,7 @@ resumen y el diff no coinciden, gana el diff.
 5. Clasifica cada hallazgo:
    - **Bloqueante**: no se puede cerrar.
    - **Mayor**: se puede cerrar, pero deja deuda peligrosa.
-   - **Menor**: mejora, no bloquea.
+   - **Menor**: mejora, no bloquea. Cinco como máximo: cada uno invita a otra ronda.
    - **Pregunta**: falta información, no es un fallo.
 6. Emite un solo veredicto.
 
@@ -59,7 +60,7 @@ No existe «aprobado con comentarios». Si hay un mayor, es
 ## 5. Salida
 
 ```text
-VEREDICTO: APROBADO | CAMBIOS_NECESARIOS
+<APROBADO | CAMBIOS_NECESARIOS, como primera palabra>
 
 Evidencia revisada:
 - <spec, diff, test, captura>
