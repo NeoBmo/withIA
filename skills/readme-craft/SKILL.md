@@ -140,7 +140,9 @@ persona elija; si ya tiene una imagen, se parte de ella.
 **Dos caminos para montarlo:**
 
 - **Dibujado**: las dos escenas son grupos de vectores dentro del SVG. Pesa poco y sirve
-  para tipografía, diagramas y formas simples.
+  para tipografía, diagramas y formas simples. Parte de `banner-adaptive.svg`, en la
+  carpeta de esta skill: ya se adapta al tema, a la pantalla y al movimiento reducido.
+  Se copia el mecanismo, nunca el aspecto.
 - **Con imágenes**: si la persona trae ilustraciones, `banner-loop.mjs`, en la carpeta
   de esta skill, las une sin dependencias:
 
@@ -167,6 +169,30 @@ persona elija; si ya tiene una imagen, se parte de ella.
   sistema, o `<picture>` con dos archivos, que sigue el de GitHub.
 - El texto del banner no sustituye al `# Título` del README.
 - Los logos e imágenes ajenos tienen dueño: avisa a la persona antes de publicarlos.
+
+**Adaptable y vivo** (en un banner dibujado):
+
+- **Tema.** Los colores son variables CSS en `:root` y sólo cambian dentro de
+  `prefers-color-scheme: dark`. Salen de los del proyecto, no de invertir los claros.
+- **Pantalla.** El SVG se encoge entero: en un móvil queda a unos 310 px, y un texto de
+  26 px en un `viewBox` de 1280 se ve de 6. Dentro de un `<img>`, `max-width` mide el
+  ancho de la imagen y no el de la ventana: con `@media (max-width: 480px)` agranda lo
+  esencial y oculta el detalle. La proporción no cambia.
+- **Entrada.** Las piezas aparecen una vez y en el orden en que se cuenta la idea: causa,
+  flecha, resultado. Menos de 2,5 s en total. Usa `animation-fill-mode: backwards` y deja
+  como estado base el final, para que sin animación se vea todo.
+- **Loop.** Empieza cuando termina la entrada. Si dos textos ocupan el mismo sitio, uno
+  sale del todo antes de que entre el otro; si se cruzan, se leen encimados.
+- **Un elemento, una animación.** La entrada va en el grupo y el loop en lo de dentro:
+  dos reglas `animation` sobre el mismo elemento no se suman, gana una.
+
+**Comprobarlo** en un navegador, servido por `http` y dentro de un `<img>`:
+
+1. A unos 830 y 310 px de ancho, en claro y en oscuro, en las dos escenas.
+2. La entrada y el cambio, por momentos. Abre el SVG solo, reinicia sus animaciones y
+   fija `currentTime`; las que ya terminaron no salen en `getAnimations()`, y una captura
+   tardía parece correcta sin probar nada.
+3. Con movimiento reducido: la primera escena, completa y quieta.
 
 El banner es un borrador hasta que la persona lo ve en movimiento y lo aprueba.
 

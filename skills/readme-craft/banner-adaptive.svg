@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-labelledby="t d">
+  <!-- Plantilla del mecanismo, no del aspecto: cambia dibujo, colores, fuente y textos. -->
+  <title id="t">Mi proyecto</title>
+  <desc id="d">La escena 1 se transforma en la escena 2.</desc>
+  <style>
+    /* 1. Tema: los colores son variables y sólo cambian aquí. */
+    :root { --bg: #f7f7f5; --ink: #1a1a1a; --subtle: #5b5b5b; --accent: #1f5fbf; --paper: #ffffff; --rule: #d8d8d8; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #141414; --ink: #f2f2f2; --subtle: #a6a6a6; --accent: #6f9ee8; --paper: #1e1e1e; --rule: #3a3a3a; }
+    }
+    text { font-family: Arial, Helvetica, sans-serif; fill: var(--ink); }
+    .name { font-size: 68px; font-weight: 700; }
+    .note { font-size: 26px; fill: var(--subtle); }
+    .label { font-size: 34px; font-weight: 700; }
+
+    /* 2. Pantalla: el ancho es el de la imagen, no el de la ventana. */
+    @media (max-width: 480px) {
+      .name { font-size: 84px; }
+      .label { font-size: 60px; }
+      .detail { display: none; }
+    }
+
+    /* 3. Entrada: una vez y por orden. El estado base ya es el final. */
+    .first { animation: enter .7s ease-out .3s backwards; }
+    .second { animation: enter .7s ease-out 1.2s backwards; }
+    @keyframes enter { from { opacity: 0; transform: translateY(24px); } }
+
+    /* 4. Loop: 14 s, y empieza cuando acaba la entrada. Una escena sale antes de entrar la otra. */
+    .a, .b { animation: 14s ease-in-out 2s infinite; }
+    .a { animation-name: a; }
+    .b { animation-name: b; opacity: 0; }
+    @keyframes a { 0%, 40% { opacity: 1; } 45%, 95% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes b { 0%, 45% { opacity: 0; } 50%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+    /* 5. Movimiento reducido: queda la escena 1, completa. */
+    @media (prefers-reduced-motion: reduce) { .first, .second, .a, .b { animation: none; } }
+  </style>
+  <rect width="1280" height="400" rx="16" fill="var(--bg)"/>
+  <text class="name" x="72" y="206">Mi proyecto</text>
+  <text class="note detail" x="72" y="256">Una frase corta.</text>
+  <g class="first">
+    <rect x="620" y="100" width="270" height="200" rx="10" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
+    <text class="label a" x="755" y="216" text-anchor="middle">Uno</text>
+    <text class="label b" x="755" y="216" text-anchor="middle">Dos</text>
+  </g>
+  <g class="second">
+    <rect x="930" y="100" width="270" height="200" rx="10" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/>
+    <text class="label a" x="1065" y="216" text-anchor="middle">A</text>
+    <text class="label b" x="1065" y="216" text-anchor="middle">B</text>
+  </g>
+</svg>
